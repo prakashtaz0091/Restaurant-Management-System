@@ -1,7 +1,7 @@
 from django.contrib import admin
 from .models import *
 
-admin.site.register([MenuItem, Table, OrderItem])
+admin.site.register([MenuItem, Table, OrderItem, Reservation, APIKey])
 
 
 @admin.register(Order)

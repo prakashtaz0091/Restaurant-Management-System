@@ -3,10 +3,12 @@ from core.models import MenuItem
 from .serializers import (
                         MenuItemModelSerializer,
                         OrderCreateSerializer,
-                        OrderModelSerializer
+                        OrderModelSerializer,
+                        ReservationCreateSerializer,
                     )
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
+from .permissions import HasValidAPIKey
 
 
 
@@ -25,7 +27,18 @@ class OrderCreateAPIView(views.APIView):
     
     
 class TableReserveAPIView(views.APIView):
-    permission_classes = [IsAuthenticated,]
-    
+    permission_classes = [HasValidAPIKey]
+
     def post(self, request):
-        return Response({"message": "success"}, status=status.HTTP_200_OK) 
+        serializer = ReservationCreateSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        reservation = serializer.save(user=request.user)
+
+        return Response(
+            {
+                "message": "Reservation created successfully.",
+                "reservation": ReservationCreateSerializer(reservation).data,
+            },
+            status=status.HTTP_201_CREATED,
+        )
