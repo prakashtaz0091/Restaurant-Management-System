@@ -9,6 +9,7 @@ from .serializers import (
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 from .permissions import HasValidAPIKey
+from .throttles import APIKeyRateThrottle
 
 
 
@@ -28,6 +29,7 @@ class OrderCreateAPIView(views.APIView):
     
 class TableReserveAPIView(views.APIView):
     permission_classes = [HasValidAPIKey]
+    throttle_classes = [APIKeyRateThrottle]
 
     def post(self, request):
         serializer = ReservationCreateSerializer(data=request.data)
