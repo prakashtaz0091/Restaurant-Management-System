@@ -1,5 +1,7 @@
 from django.db import models
 import uuid
+from django.conf import settings
+from django.utils import timezone
 
 
 class MenuItem(models.Model):
@@ -62,5 +64,90 @@ class Payment(models.Model):
     
     def __str__(self):
         return self.id
+    
+    
+class Reservation(models.Model):
+    class Status(models.TextChoices):
+        PENDING = "pending", "Pending"
+        CONFIRMED = "confirmed", "Confirmed"
+        CANCELLED = "cancelled", "Cancelled"
 
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="reservations",
+        null=True
+    )
+    table = models.ForeignKey(
+        Table,
+        on_delete=models.CASCADE,
+        related_name="reservations",
+    )
+    date = models.DateField()
+    time = models.TimeField()
+    guests = models.PositiveIntegerField(default=1)
+    status = models.CharField(
+        max_length=10,
+        choices=Status.choices,
+        default=Status.PENDING,
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["date", "time"]
+
+    def __str__(self):
+        return f"{self.table} - {self.date} {self.time}"
+    
+    
+class APIKey(models.Model):
+    id = models.UUIDField(
+        primary_key=True,
+        default=uuid.uuid4,
+        editable=False,
+    )
+
+    label = models.CharField(max_length=255)
+
+    expires_at = models.DateTimeField(
+        null=True,
+        blank=True,
+    )
+
+    allowed_domains = models.TextField(
+        blank=True,
+        null=True,
+        help_text="Comma-separated allowed domains. Example: example.com, app.example.com",
+    )
+
+    allowed_ips = models.TextField(
+        blank=True,
+        null=True,
+        help_text="Comma-separated allowed IP addresses. Example: 127.0.0.1, 10.0.0.1",
+    )
+
+    is_active = models.BooleanField(default=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def is_expired(self):
+        return self.expires_at is not None and timezone.now() >= self.expires_at
+
+    def get_allowed_domains(self):
+        return [
+            domain.strip().lower()
+            for domain in self.allowed_domains.split(",")
+            if domain.strip()
+        ]
+
+    def get_allowed_ips(self):
+        return [
+            ip.strip()
+            for ip in self.allowed_ips.split(",")
+            if ip.strip()
+        ]
+
+    def __str__(self):
+        return self.label
+    
     
