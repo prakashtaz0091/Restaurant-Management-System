@@ -43,7 +43,7 @@ class OrderItem(models.Model):
     menuitem = models.ForeignKey(MenuItem, on_delete=models.PROTECT)
     quantity = models.IntegerField(default=1)
     total = models.DecimalField(decimal_places=2, max_digits=10)
-    order = models.ForeignKey(Order, on_delete=models.CASCADE, null=True)
+    order = models.ForeignKey(Order, on_delete=models.CASCADE, null=True, related_name="order_items")
     
     def __str__(self):
         return f"{self.menuitem} x {self.quantity} = {self.total}"

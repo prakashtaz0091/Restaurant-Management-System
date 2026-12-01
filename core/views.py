@@ -7,6 +7,8 @@ from django.contrib import messages
 import requests
 from django.urls import reverse   
 from django.conf import settings
+from django.db import transaction
+
 
 
 def home_view(request):
@@ -39,60 +41,74 @@ def cart_view(request):
 
 def order_view(request):
     if request.method == "POST":
-        menu_cart = json.loads(request.POST.get("menuCart"))
-        
-        
-        # print("menu cart", type(menu_cart))
+        menu_cart = json.loads(request.POST.get("menuCart", "[]"))
         table_id = request.POST.get("table_id")
-        # print(menu_cart)
-        # print(table_id)
-        
-        order = Order.objects.create(table_id=table_id, total=0)
-        # {"id":"1","name":"Momo","price":"120","quantity":2}
-        order_total = 0
-        for item in menu_cart:
-            item_id = item.get("id")
-            menu_item = MenuItem.objects.get(id=item_id)
-            item_total = item.get("quantity")*menu_item.price
-            order_item = OrderItem.objects.create(
-                menuitem = menu_item,
-                quantity = item.get("quantity"),
-                total = item_total,
-                order = order
-            )
-            order_total += order_item.total
-        
-        order.total = order_total
-        order.save()
-        
-        order_ids = request.session.get('order_ids', [])
-        order_ids.append(order.id)
 
-        request.session['order_ids'] = order_ids
-        
+        # Extract menu item IDs
+        menu_item_ids = [item["id"] for item in menu_cart]
+
+        # Fetch all menu items in a single query
+        menu_items = MenuItem.objects.in_bulk(menu_item_ids)
+
+        order_items = []
+        order_total = 0
+
+        for item in menu_cart:
+            menu_item = menu_items.get(int(item["id"]))
+
+            if menu_item is None:
+                continue
+
+            quantity = int(item["quantity"])
+            item_total = quantity * menu_item.price
+
+            order_items.append(
+                OrderItem(
+                    menuitem=menu_item,
+                    quantity=quantity,
+                    total=item_total,
+                )
+            )
+
+            order_total += item_total
+
+        with transaction.atomic():
+            order = Order.objects.create(
+                table_id=table_id,
+                total=order_total,
+            )
+
+            # Assign order to all order items
+            for order_item in order_items:
+                order_item.order = order
+
+            OrderItem.objects.bulk_create(order_items)
+
+        order_ids = request.session.get("order_ids", [])
+        order_ids.append(order.id)
+        request.session["order_ids"] = order_ids
+
         return JsonResponse({
-            'order_id':order.id
+            "order_id": order.id
         })
+
     else:
-        # for order_id in request.session.get('order_ids'):
-        table_id = request.session.get('table_id')
-        if table_id is None:
-            tables = Table.objects.all()
-        else:
-            tables = []
-            
-        try:
-            orders = Order.objects.filter(id__in=request.session.get('order_ids')).order_by('-created_at')
-        except:
-            orders = []
-        
-        
+        table_id = request.session.get("table_id")
+
+        tables = Table.objects.all() if table_id is None else Table.objects.none()
+
+        order_ids = request.session.get("order_ids", [])
+
+        orders = (
+            Order.objects.filter(id__in=order_ids)
+            .order_by("-created_at").prefetch_related("order_items", "order_items__menuitem").select_related("payment")
+        )
+
         return render(request, "core/order-list.html", {
-            'table_id':table_id,
-            'orders': orders,
-            'tables': tables
+            "table_id": table_id,
+            "orders": orders,
+            "tables": tables,
         })
-    
 
 def order_status_view(request, order_id):
     order = Order.objects.get(id=order_id)
