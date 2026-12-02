@@ -30,6 +30,8 @@ packaging==26.3
 pillow==13.0.0
 prometheus_client==0.26.0
 prompt_toolkit==3.0.53
+psycopg==3.3.9
+psycopg-binary==3.3.9
 PyJWT==2.15.1
 python-crontab==3.4.0
 python-dateutil==2.9.0.post0
