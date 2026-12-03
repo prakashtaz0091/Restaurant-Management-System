@@ -1,0 +1,10 @@
+2026-12-03 21:02:52,605 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-03 21:03:10,224 | INFO | django.server | "GET / HTTP/1.1" 200 38572
+2026-12-03 21:03:10,266 | INFO | django.server | "GET /static/debug_toolbar/js/toolbar.js HTTP/1.1" 200 14955
+2026-12-03 21:03:10,266 | INFO | django.server | "GET /static/debug_toolbar/css/toolbar.css HTTP/1.1" 200 34333
+2026-12-03 21:03:10,267 | INFO | django.server | "GET /static/debug_toolbar/img/Coloured-Light.svg HTTP/1.1" 200 8697
+2026-12-03 21:03:10,308 | INFO | django.server | "GET /static/debug_toolbar/img/Green.svg HTTP/1.1" 200 1029
+2026-12-03 21:03:10,389 | INFO | django.server | "GET /static/debug_toolbar/css/print.css HTTP/1.1" 200 43
+2026-12-03 21:03:10,393 | INFO | django.server | "GET /static/debug_toolbar/js/utils.js HTTP/1.1" 200 5041
+2026-12-03 21:03:10,491 | WARNING | django.request | Not Found: /favicon.ico
+2026-12-03 21:03:10,491 | WARNING | django.server | "GET /favicon.ico HTTP/1.1" 404 35466
