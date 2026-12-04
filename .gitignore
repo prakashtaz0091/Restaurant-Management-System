@@ -5,3 +5,5 @@ db.sqlite3
 env
 venv
 media
+static
+django.log
