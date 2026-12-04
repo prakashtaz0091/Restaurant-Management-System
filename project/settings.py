@@ -1,6 +1,6 @@
 import os
-from pathlib import Path, Csv
-from decouple import config
+from pathlib import Path
+from decouple import config, Csv
 from celery.schedules import crontab
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
