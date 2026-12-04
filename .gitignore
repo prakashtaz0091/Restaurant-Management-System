@@ -7,5 +7,4 @@ venv
 media
 static
 django.log
-passenger_wsgi.py
 .htaccess
