@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Verify your email</title>
+</head>
+<body>
+    <h2>Welcome, {{ user.username }}!</h2>
+
+    <p>Thanks for registering. Please verify your email address.</p>
+
+    <a href="{{ verification_url }}"
+       style="
+           display: inline-block;
+           padding: 12px 24px;
+           background-color: #2563eb;
+           color: white;
+           text-decoration: none;
+           border-radius: 6px;
+       ">
+        Verify Email
+    </a>
+
+    <p>If you didn't create an account, you can ignore this email.</p>
+</body>
+</html>

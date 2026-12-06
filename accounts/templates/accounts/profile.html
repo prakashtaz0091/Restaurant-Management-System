@@ -1,0 +1,226 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="min-h-screen bg-gray-50 py-10 px-4">
+
+    <div class="max-w-3xl mx-auto">
+
+        <!-- Page Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-800">
+                My Profile
+            </h1>
+            <p class="text-gray-500 mt-2">
+                Manage your account information and security.
+            </p>
+        </div>
+
+        <!-- User Information -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">
+
+            <div class="flex items-center gap-4 mb-6">
+
+                <div class="w-16 h-16 rounded-full bg-blue-100
+                            flex items-center justify-center">
+
+                    <svg class="w-9 h-9 text-blue-600"
+                         fill="none"
+                         stroke="currentColor"
+                         viewBox="0 0 24 24">
+                        <path stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="1.5"
+                              d="M15.75 6a3.75 3.75 0 11-7.5 0
+                                 3.75 3.75 0 017.5 0zM4.5
+                                 20.1a7.5 7.5 0 0115 0"/>
+                    </svg>
+
+                </div>
+
+                <div>
+                    <h2 class="text-xl font-semibold text-gray-800">
+                        {{ profile_user.get_full_name|default:profile_user.username }}
+                    </h2>
+
+                    <p class="text-sm text-gray-500">
+                        @{{ profile_user.username }}
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="border-t border-gray-100 pt-5 space-y-5">
+
+                <!-- Username -->
+                <div>
+                    <p class="text-sm text-gray-500 mb-1">
+                        Username
+                    </p>
+                    <p class="font-medium text-gray-800">
+                        {{ profile_user.username }}
+                    </p>
+                </div>
+
+                <!-- First Name -->
+                <div>
+                    <p class="text-sm text-gray-500 mb-1">
+                        First Name
+                    </p>
+                    <p class="font-medium text-gray-800">
+                        {{ profile_user.first_name|default:"Not provided" }}
+                    </p>
+                </div>
+
+                <!-- Last Name -->
+                <div>
+                    <p class="text-sm text-gray-500 mb-1">
+                        Last Name
+                    </p>
+                    <p class="font-medium text-gray-800">
+                        {{ profile_user.last_name|default:"Not provided" }}
+                    </p>
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <p class="text-sm text-gray-500 mb-2">
+                        Email Address
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3">
+
+                        <span class="font-medium text-gray-800">
+                            {{ profile_user.email|default:"No email provided" }}
+                        </span>
+
+                        {% if not profile_user.profile.is_email_verified %}
+                            <span class="px-2.5 py-1 text-xs font-semibold
+                                         bg-yellow-100 text-yellow-700
+                                         rounded-full">
+                                Not Verified
+                            </span>
+                            <form action="{% url 'verify-email-initiate' %}" method="post">
+                                {% csrf_token %}
+                                <button type="submit"
+                                        class="text-sm font-medium text-blue-600
+                                               hover:text-blue-800 underline">
+                                    Verify Email
+                                </button>
+                                
+                            </form>
+                        {% else %}
+                        <span class="px-2.5 py-1 text-xs font-semibold
+                                         bg-blue-100 text-blue-700
+                                         rounded-full">
+                                Verified
+                            </span>
+                        {% endif %}
+
+
+
+                    </div>
+                </div>
+
+                <!-- Date Joined -->
+                <div>
+                    <p class="text-sm text-gray-500 mb-1">
+                        Member Since
+                    </p>
+                    <p class="font-medium text-gray-800">
+                        {{ profile_user.date_joined|date:"F d, Y" }}
+                    </p>
+                </div>
+
+                <form method="POST" action="{% url 'logout-page' %}">
+                        {% csrf_token %}
+                        <button class="px-5 py-2.5 bg-red-600 text-white
+                            text-sm font-medium rounded-lg
+                            hover:bg-red-700 transition" >Logout</button>
+                    </form>
+
+            </div>
+        </div>
+
+
+        <!-- Change Password -->
+        <div class="bg-white rounded-xl shadow-sm border
+                    border-gray-200 p-6">
+
+            <div class="mb-6">
+                <h2 class="text-xl font-semibold text-gray-800">
+                    Change Password
+                </h2>
+
+                <p class="text-sm text-gray-500 mt-1">
+                    Update your account password.
+                </p>
+            </div>
+
+            <form method="POST" action="{% url 'profile-page' %}"
+                  class="space-y-5">
+
+                {% csrf_token %}
+
+                {% for field in password_form %}
+
+                    <div>
+                        <label for="{{ field.id_for_label }}"
+                               class="block text-sm font-medium
+                                      text-gray-700 mb-2">
+                            {{ field.label }}
+                        </label>
+
+                        <input
+                            type="password"
+                            name="{{ field.html_name }}"
+                            id="{{ field.id_for_label }}"
+                            required
+                            autocomplete="current-password"
+                            class="w-full px-4 py-3 border
+                                   border-gray-300 rounded-lg
+                                   focus:outline-none focus:ring-2
+                                   focus:ring-blue-500"
+                        />
+
+                        {% if field.help_text %}
+                            <div class="text-xs text-gray-500 mt-2">
+                                {{ field.help_text|safe }}
+                            </div>
+                        {% endif %}
+
+                        {% for error in field.errors %}
+                            <p class="text-sm text-red-600 mt-1">
+                                {{ error }}
+                            </p>
+                        {% endfor %}
+                    </div>
+
+                {% endfor %}
+
+                {% if password_form.non_field_errors %}
+                    <div class="text-sm text-red-600">
+                        {{ password_form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <button type="submit"
+                        class="w-full sm:w-auto px-6 py-3
+                               bg-blue-600 text-white font-medium
+                               rounded-lg hover:bg-blue-700
+                               transition">
+
+                    Update Password
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
