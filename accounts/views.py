@@ -117,6 +117,10 @@ def login_view(request):
         
         login(request, user)
         messages.success(request, "Welcome to YAKHotel")
+        
+        if user.groups.filter(name='kitchen_staff').exists():
+            return redirect("dashboard")
+
         return redirect("home-page")            
         
     return render(request, "accounts/login.html")

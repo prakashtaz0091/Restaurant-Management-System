@@ -1,0 +1,61 @@
+{% load i18n %}
+<!-- Toast notifications -->
+<div id="toast-container"
+        class="fixed right-5 top-5 z-[9999] w-[calc(100%-2.5rem)] max-w-sm space-y-3">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="toast-message flex items-center gap-3 rounded-sm border bg-white px-4 py-4 shadow-xl
+                transition-all duration-500
+                {% if message.tags == 'success' %}border-emerald-200
+                {% elif message.tags == 'error' %}border-rose-200
+                {% elif message.tags == 'warning' %}border-amber-200
+                {% else %}border-[#e8e2d7]{% endif %}">
+                <div class="shrink-0">
+                    {% if message.tags == 'success' %}
+                        <svg class="h-5 w-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m5 12 4 4L19 6"/>
+                        </svg>
+                    {% elif message.tags == 'error' %}
+                        <svg class="h-5 w-5 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18 18 6M6 6l12 12"/>
+                        </svg>
+                    {% elif message.tags == 'warning' %}
+                        <svg class="h-5 w-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 9v4m0 4h.01M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
+                        </svg>
+                    {% else %}
+                        <svg class="h-5 w-5 text-[#9b835c]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8h.01M11 12h1v4h1m8-4a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+                        </svg>
+                    {% endif %}
+                </div>
+
+                <p class="min-w-0 flex-1 text-sm text-[#45483f]">{{ message }}</p>
+
+                <button type="button"
+                        class="toast-close shrink-0 text-[#aaa69d] transition hover:text-[#252923]"
+                        aria-label="{% trans 'Close notification' %}">
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m6 6 12 12M18 6 6 18"/>
+                    </svg>
+                </button>
+            </div>
+        {% endfor %}
+    {% endif %}
+</div>
+
+<script>
+            // Toasts: auto-dismiss and manual close.
+        document.querySelectorAll(".toast-message").forEach((toast) => {
+            let dismissTimer;
+
+            const dismissToast = () => {
+                clearTimeout(dismissTimer);
+                toast.classList.add("translate-x-full", "opacity-0");
+                setTimeout(() => toast.remove(), 500);
+            };
+
+            dismissTimer = setTimeout(dismissToast, 4000);
+            toast.querySelector(".toast-close")?.addEventListener("click", dismissToast);
+        });
+</script>

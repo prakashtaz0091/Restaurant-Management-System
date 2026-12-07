@@ -86,6 +86,7 @@ urlpatterns = [
         name="password_reset_complete",
     ),
     
+    path('staff/', include('staff.urls')),
     
     # rest framework urls
     path('apis/', include('apis.urls')),

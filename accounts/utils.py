@@ -42,3 +42,7 @@ class EmailVerification:
 
         except (signing.SignatureExpired, signing.BadSignature):
             return None
+
+
+def is_staff(user):
+    return user.is_staff

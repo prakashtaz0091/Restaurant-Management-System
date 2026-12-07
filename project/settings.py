@@ -35,6 +35,7 @@ INSTALLED_APPS = [
     "django.contrib.humanize",
     "core",
     "accounts",
+    "staff",
     
     'background_task',
     "django_celery_beat",

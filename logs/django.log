@@ -95,3 +95,306 @@
 2026-12-07 18:57:03,406 | INFO | django.server | "GET / HTTP/1.1" 200 60319
 2026-12-07 18:57:10,121 | INFO | django.server | "POST /i18n/setlang/ HTTP/1.1" 302 0
 2026-12-07 18:57:10,136 | INFO | django.server | "GET / HTTP/1.1" 200 56108
+2026-12-07 20:07:09,432 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 20:07:11,947 | INFO | django.server | "GET / HTTP/1.1" 200 56112
+2026-12-07 20:07:12,037 | INFO | django.server | "GET /static/debug_toolbar/js/toolbar.js HTTP/1.1" 304 0
+2026-12-07 20:07:12,045 | INFO | django.server | "GET /static/core/images/hero.png HTTP/1.1" 200 4951567
+2026-12-07 20:07:12,094 | INFO | django.server | "GET /static/debug_toolbar/css/toolbar.css HTTP/1.1" 304 0
+2026-12-07 20:07:12,095 | INFO | django.server | "GET /static/debug_toolbar/img/Green.svg HTTP/1.1" 304 0
+2026-12-07 20:07:12,096 | INFO | django.server | "GET /static/debug_toolbar/img/Coloured-Light.svg HTTP/1.1" 304 0
+2026-12-07 20:07:12,154 | INFO | django.server | "GET /static/debug_toolbar/css/print.css HTTP/1.1" 304 0
+2026-12-07 20:07:12,158 | INFO | django.server | "GET /static/debug_toolbar/js/utils.js HTTP/1.1" 304 0
+2026-12-07 20:07:13,380 | WARNING | django.request | Not Found: /favicon.ico
+2026-12-07 20:07:13,380 | WARNING | django.server | "GET /favicon.ico HTTP/1.1" 404 35466
+2026-12-07 20:07:16,928 | INFO | django.server | "GET /accounts/profile/ HTTP/1.1" 200 51860
+2026-12-07 20:07:20,119 | INFO | django.server | "POST /accounts/logout/ HTTP/1.1" 302 0
+2026-12-07 20:07:20,137 | INFO | django.server | "GET /accounts/login/ HTTP/1.1" 200 49723
+2026-12-07 20:17:19,785 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 20:17:26,446 | INFO | django.server | "GET /accounts/login/ HTTP/1.1" 200 49724
+2026-12-07 20:17:37,540 | INFO | django.server | "GET /staff/dashboard HTTP/1.1" 301 0
+2026-12-07 20:17:37,554 | INFO | django.server | "GET /staff/dashboard/ HTTP/1.1" 200 33367
+2026-12-07 20:19:23,658 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/accounts/views.py changed, reloading.
+2026-12-07 20:19:24,583 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 20:19:56,468 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/accounts/views.py changed, reloading.
+2026-12-07 20:19:57,340 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 20:20:05,948 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/accounts/views.py changed, reloading.
+2026-12-07 20:20:06,913 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 20:21:10,509 | INFO | django.server | "GET / HTTP/1.1" 200 56102
+2026-12-07 20:21:10,656 | INFO | django.server | "GET /static/debug_toolbar/img/Green.svg HTTP/1.1" 200 1029
+2026-12-07 20:21:10,656 | INFO | django.server | "GET /static/debug_toolbar/img/Coloured-Light.svg HTTP/1.1" 200 8697
+2026-12-07 20:21:10,669 | INFO | django.server | "GET /static/core/images/hero.png HTTP/1.1" 200 4951567
+2026-12-07 20:21:10,830 | INFO | django.server | "GET /static/debug_toolbar/css/print.css HTTP/1.1" 200 43
+2026-12-07 20:21:10,831 | INFO | django.server | "GET /static/debug_toolbar/js/toolbar.js HTTP/1.1" 200 14955
+2026-12-07 20:21:10,831 | INFO | django.server | "GET /static/debug_toolbar/css/toolbar.css HTTP/1.1" 200 34333
+2026-12-07 20:21:10,875 | INFO | django.server | "GET /static/debug_toolbar/js/utils.js HTTP/1.1" 200 5041
+2026-12-07 20:21:11,405 | WARNING | django.request | Not Found: /favicon.ico
+2026-12-07 20:21:11,406 | WARNING | django.server | "GET /favicon.ico HTTP/1.1" 404 35615
+2026-12-07 20:21:15,155 | INFO | django.server | "GET /accounts/login/ HTTP/1.1" 200 49722
+2026-12-07 20:21:51,811 | INFO | django.server | "POST /accounts/login/ HTTP/1.1" 302 0
+2026-12-07 20:21:51,831 | INFO | django.server | "GET /accounts/login/ HTTP/1.1" 200 50996
+2026-12-07 20:22:37,849 | INFO | django.server | "POST /accounts/login/ HTTP/1.1" 302 0
+2026-12-07 20:22:37,871 | INFO | django.server | "GET / HTTP/1.1" 200 57382
+2026-12-07 20:23:38,194 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/accounts/views.py changed, reloading.
+2026-12-07 20:23:39,179 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 20:23:56,180 | INFO | django.server | "GET / HTTP/1.1" 200 56110
+2026-12-07 20:23:57,697 | INFO | django.server | "GET /accounts/profile/ HTTP/1.1" 200 51804
+2026-12-07 20:24:01,636 | INFO | django.server | "POST /accounts/logout/ HTTP/1.1" 302 0
+2026-12-07 20:24:01,653 | INFO | django.server | "GET /accounts/login/ HTTP/1.1" 200 49724
+2026-12-07 20:24:11,334 | INFO | django.server | "POST /accounts/login/ HTTP/1.1" 302 0
+2026-12-07 20:24:11,355 | INFO | django.server | "GET / HTTP/1.1" 200 57382
+2026-12-07 20:25:22,638 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/accounts/views.py changed, reloading.
+2026-12-07 20:25:23,806 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 20:26:24,365 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/accounts/views.py changed, reloading.
+2026-12-07 20:26:25,362 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 20:26:53,355 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/accounts/views.py changed, reloading.
+2026-12-07 20:26:54,422 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 20:26:56,268 | INFO | django.server | "GET /accounts/profile/ HTTP/1.1" 200 51806
+2026-12-07 20:26:58,544 | INFO | django.server | "POST /accounts/logout/ HTTP/1.1" 302 0
+2026-12-07 20:26:58,563 | INFO | django.server | "GET /accounts/login/ HTTP/1.1" 200 49722
+2026-12-07 20:27:04,160 | INFO | django.server | "POST /accounts/login/ HTTP/1.1" 302 0
+2026-12-07 20:27:04,177 | INFO | django.server | "GET /staff/dashboard/ HTTP/1.1" 200 33367
+2026-12-07 20:27:32,740 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/staff/views.py changed, reloading.
+2026-12-07 20:27:33,788 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 20:30:59,107 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/accounts/utils.py changed, reloading.
+2026-12-07 20:31:00,164 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 20:31:30,124 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/accounts/utils.py changed, reloading.
+2026-12-07 20:31:31,279 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 20:31:51,947 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/accounts/utils.py changed, reloading.
+2026-12-07 20:31:53,111 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 20:32:24,227 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/staff/views.py changed, reloading.
+2026-12-07 20:32:25,258 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 20:32:43,888 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/staff/views.py changed, reloading.
+2026-12-07 20:32:44,882 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 20:33:06,638 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/staff/views.py changed, reloading.
+2026-12-07 20:33:07,609 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 20:33:37,353 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/staff/views.py changed, reloading.
+2026-12-07 20:33:38,372 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 20:33:57,964 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/accounts/utils.py changed, reloading.
+2026-12-07 20:33:58,912 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 20:34:17,553 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/staff/views.py changed, reloading.
+2026-12-07 20:34:18,525 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 20:34:23,521 | WARNING | django.request | Not Found: /logout/
+2026-12-07 20:34:23,522 | WARNING | django.server | "GET /logout/ HTTP/1.1" 404 35599
+2026-12-07 20:35:43,118 | INFO | django.server | "GET /staff/dashboard/ HTTP/1.1" 200 33619
+2026-12-07 20:36:02,687 | INFO | django.server | "GET /staff/dashboard/ HTTP/1.1" 200 33624
+2026-12-07 20:36:05,643 | INFO | django.server | "POST /accounts/logout/ HTTP/1.1" 302 0
+2026-12-07 20:36:05,662 | INFO | django.server | "GET /accounts/login/ HTTP/1.1" 200 50996
+2026-12-07 20:36:12,103 | INFO | django.server | "GET /accounts/login/ HTTP/1.1" 200 49722
+2026-12-07 20:39:41,451 | INFO | django.server | "POST /accounts/login/ HTTP/1.1" 302 0
+2026-12-07 20:39:41,499 | ERROR | django.request | Internal Server Error: /staff/dashboard/
+Traceback (most recent call last):
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 577, in parse
+    compile_func = self.tags[command]
+                   ~~~~~~~~~^^^^^^^^^
+KeyError: 'trans'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "/home/prakash/Desktop/yak-hotel/project/staff/views.py", line 9, in dashboard_view
+    return render(request, "staff/dashboard.html")
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 174, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 160, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 200, in render
+    template = context.template.engine.select_template(template_name)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/engine.py", line 228, in select_template
+    return self.get_template(template_name)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/engine.py", line 186, in get_template
+    template, origin = self.find_template(template_name)
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loaders/cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loaders/base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 157, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 199, in compile_nodelist
+    nodelist = parser.parse()
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 585, in parse
+    raise self.error(token, e)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 583, in parse
+    compiled_result = compile_func(self, token)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/defaulttags.py", line 994, in do_if
+    nodelist = parser.parse(("elif", "else", "endif"))
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 585, in parse
+    raise self.error(token, e)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 583, in parse
+    compiled_result = compile_func(self, token)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/defaulttags.py", line 894, in do_for
+    nodelist_loop = parser.parse(
+        (
+    ...<2 lines>...
+        )
+    )
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 579, in parse
+    self.invalid_block_tag(token, command, parse_until)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 634, in invalid_block_tag
+    raise self.error(
+    ...<8 lines>...
+    )
+django.template.exceptions.TemplateSyntaxError: Template: /home/prakash/Desktop/yak-hotel/project/templates/partials/toast-notifications.html, Invalid block tag on line 36: 'trans', expected 'empty' or 'endfor'. Did you forget to register or load this tag?
+2026-12-07 20:39:41,580 | ERROR | django.server | "GET /staff/dashboard/ HTTP/1.1" 500 267365
+2026-12-07 20:40:20,719 | INFO | django.server | "GET /staff/dashboard/ HTTP/1.1" 200 33628
+2026-12-07 20:41:47,015 | ERROR | django.request | Internal Server Error: /staff/dashboard/
+Traceback (most recent call last):
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 577, in parse
+    compile_func = self.tags[command]
+                   ~~~~~~~~~^^^^^^^^^
+KeyError: 'trans'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "/home/prakash/Desktop/yak-hotel/project/staff/views.py", line 9, in dashboard_view
+    return render(request, "staff/dashboard.html")
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 174, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 160, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 200, in render
+    template = context.template.engine.select_template(template_name)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/engine.py", line 228, in select_template
+    return self.get_template(template_name)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/engine.py", line 186, in get_template
+    template, origin = self.find_template(template_name)
+                       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/engine.py", line 159, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loaders/cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loaders/base.py", line 28, in get_template
+    return Template(
+        contents,
+    ...<2 lines>...
+        self.engine,
+    )
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 157, in __init__
+    self.nodelist = self.compile_nodelist()
+                    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 199, in compile_nodelist
+    nodelist = parser.parse()
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 585, in parse
+    raise self.error(token, e)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 583, in parse
+    compiled_result = compile_func(self, token)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/defaulttags.py", line 994, in do_if
+    nodelist = parser.parse(("elif", "else", "endif"))
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 585, in parse
+    raise self.error(token, e)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 583, in parse
+    compiled_result = compile_func(self, token)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/defaulttags.py", line 894, in do_for
+    nodelist_loop = parser.parse(
+        (
+    ...<2 lines>...
+        )
+    )
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 579, in parse
+    self.invalid_block_tag(token, command, parse_until)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 634, in invalid_block_tag
+    raise self.error(
+    ...<8 lines>...
+    )
+django.template.exceptions.TemplateSyntaxError: Template: /home/prakash/Desktop/yak-hotel/project/templates/partials/toast-notifications.html, Invalid block tag on line 36: 'trans', expected 'empty' or 'endfor'. Did you forget to register or load this tag?
+2026-12-07 20:41:47,093 | ERROR | django.server | "GET /staff/dashboard/ HTTP/1.1" 500 267418
+2026-12-07 20:42:14,136 | INFO | django.server | "GET /staff/dashboard/ HTTP/1.1" 200 34966
+2026-12-07 20:42:24,417 | INFO | django.server | "GET /staff/dashboard/ HTTP/1.1" 200 33784
+2026-12-07 20:43:15,547 | INFO | django.server | "POST /accounts/logout/ HTTP/1.1" 302 0
+2026-12-07 20:43:15,566 | INFO | django.server | "GET /accounts/login/ HTTP/1.1" 200 49736
+2026-12-07 20:43:20,849 | INFO | django.server | "POST /accounts/login/ HTTP/1.1" 302 0
+2026-12-07 20:43:20,869 | INFO | django.server | "GET /staff/dashboard/ HTTP/1.1" 200 35531
+2026-12-07 20:43:26,321 | INFO | django.server | "POST /accounts/logout/ HTTP/1.1" 302 0
+2026-12-07 20:43:26,339 | INFO | django.server | "GET /accounts/login/ HTTP/1.1" 200 49734
+2026-12-07 20:43:45,688 | INFO | django.server | "POST /accounts/login/ HTTP/1.1" 302 0
+2026-12-07 20:43:45,713 | INFO | django.server | "GET / HTTP/1.1" 200 57302
+2026-12-07 20:43:45,794 | INFO | django.server | "GET /static/core/images/hero.png HTTP/1.1" 304 0
+2026-12-07 20:43:50,113 | INFO | django.server | "GET /accounts/profile/ HTTP/1.1" 200 51852
+2026-12-07 20:44:08,814 | INFO | django.server | "POST /accounts/login/ HTTP/1.1" 302 0
+2026-12-07 20:44:08,834 | INFO | django.server | "GET /staff/dashboard/ HTTP/1.1" 200 35531
+2026-12-07 20:44:15,055 | WARNING | django.request | Not Found: /menu/add/
+2026-12-07 20:44:15,055 | WARNING | django.server | "GET /menu/add/ HTTP/1.1" 404 35607

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Kitchen{% endblock %} · Restaurant</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  {% include "partials/toast-notifications.html" %}
+
+
+  <div class="flex h-screen">
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="w-56 shrink-0 flex flex-col bg-white border-r border-gray-200 transition-all duration-200">
+
+      <!-- Logo + collapse toggle -->
+      <div class="flex items-center justify-between h-16 px-4 border-b border-gray-200">
+        <a href="/dashboard/" class="flex items-center gap-2">
+          <span class="flex h-8 w-8 items-center justify-center rounded bg-gray-900 text-white font-semibold">R</span>
+          <span class="sidebar-label font-semibold">Restaurant</span>
+        </a>
+        <button id="toggle" aria-label="Toggle sidebar" class="sidebar-label text-gray-400 hover:text-gray-700">«</button>
+      </div>
+
+      <!-- Nav links -->
+      <nav class="flex-1 px-2 py-4 space-y-1">
+        <a href="/dashboard/" class="flex items-center gap-3 rounded px-3 py-2 text-sm hover:bg-gray-100 {% if request.path == '/dashboard/' %}bg-gray-100 font-medium{% endif %}">
+          <span>🏠</span><span class="sidebar-label">Dashboard</span>
+        </a>
+        <a href="/orders/" class="flex items-center gap-3 rounded px-3 py-2 text-sm hover:bg-gray-100 {% if request.path == '/orders/' %}bg-gray-100 font-medium{% endif %}">
+          <span>🧾</span><span class="sidebar-label">Orders</span>
+        </a>
+        <a href="/menu/" class="flex items-center gap-3 rounded px-3 py-2 text-sm hover:bg-gray-100 {% if request.path == '/menu/' %}bg-gray-100 font-medium{% endif %}">
+          <span>🍽️</span><span class="sidebar-label">Menu</span>
+        </a>
+      </nav>
+
+      <!-- Logout -->
+      <div class="border-t border-gray-200 p-2">
+        <form method="POST" action="{% url 'logout-page' %}">
+                        {% csrf_token %}
+                        <button class="w-full px-5 py-2.5 bg-red-600 text-white
+                            text-sm font-medium rounded-lg
+                            hover:bg-red-700 transition" >Logout</button>
+                    </form>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Page content -->
+    <main class="flex-1 overflow-y-auto p-8">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const labels = document.querySelectorAll('.sidebar-label');
+    const toggle = document.getElementById('toggle');
+    let collapsed = false;
+
+    function setCollapsed(state) {
+      collapsed = state;
+      sidebar.classList.toggle('w-56', !collapsed);
+      sidebar.classList.toggle('w-16', collapsed);
+      labels.forEach(el => el.classList.toggle('hidden', collapsed));
+    }
+
+    toggle.addEventListener('click', () => setCollapsed(true));
+    // Click the logo mark while collapsed to expand again
+    sidebar.addEventListener('click', e => {
+      if (collapsed && e.target.closest('a[href="/dashboard/"]') && e.target.closest('.h-16')) {
+        e.preventDefault();
+        setCollapsed(false);
+      }
+    });
+  </script>
+</body>
+</html>
