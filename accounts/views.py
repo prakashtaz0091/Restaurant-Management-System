@@ -14,7 +14,6 @@ from .models import Profile
 
 User = get_user_model()   
 
-
 @require_GET
 def verify_email(request, token):
     result = EmailVerification.verify_token(token=token)
@@ -47,9 +46,21 @@ def verify_email(request, token):
     return redirect("profile-page")
 
 @require_POST
+@login_required
 def verify_email_initiate(request):
-    result = send_verification_email(request=request, user=request.user)
-    messages.success(request, "Verification link has been sent to your email")
+    try:
+        profile, _ = Profile.objects.get_or_create(
+            user=request.user
+        )
+        if profile.is_email_verified:
+            messages.ifno(request, "Email already verified")
+            raise Exception("Email already verified")
+    except Exception as e:
+        print(e)
+        messages.error(request, "Something went wrong!")
+    else:
+        result = send_verification_email(request=request, user=request.user)
+        messages.success(request, "Verification link has been sent to your email")
     return redirect("profile-page")
         
 
