@@ -1,0 +1,140 @@
+{% extends "staff/base.html" %}
+
+{% block title %}Orders{% endblock %}
+
+{% block content %}
+  <h1 class="text-2xl font-semibold">Orders</h1>
+  <p class="mt-1 text-sm text-gray-500">Select a row to update the status of that order.</p>
+
+  <!-- Filters -->
+  <div class="mt-5 flex flex-wrap items-end gap-x-6 gap-y-4">
+
+    <!-- Table filter -->
+    <form method="get" class="flex items-end gap-2">
+      {% if status %}<input type="hidden" name="status" value="{{ status }}">{% endif %}
+      <div>
+        <label for="table-filter" class="mb-1 block text-sm font-medium">Table</label>
+        <select id="table-filter" name="table"
+                class="rounded border border-gray-300 bg-white px-3 py-2 text-sm focus:border-gray-500 focus:outline-none">
+          <option value="">All tables</option>
+          {% for t in tables %}
+            <option value="{{ t.pk }}" {% if t.pk|stringformat:"s" == table %}selected{% endif %}>{{ t }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button type="submit" class="rounded border border-gray-300 bg-white px-4 py-2 text-sm hover:bg-gray-100">Apply</button>
+    </form>
+
+    <!-- Status filter -->
+    <nav aria-label="Filter orders by status" class="flex flex-wrap gap-2">
+      <a href="{% url 'orders' %}{% if table %}?table={{ table }}{% endif %}" {% if not status %}aria-current="page"{% endif %}
+         class="rounded border px-4 py-2 text-sm {% if not status %}border-gray-900 bg-gray-900 text-white{% else %}border-gray-300 bg-white hover:bg-gray-100{% endif %}">All</a>
+      {% for value, label in status_choices %}
+        <a href="?status={{ value }}{% if table %}&table={{ table }}{% endif %}" {% if status == value %}aria-current="page"{% endif %}
+           class="rounded border px-4 py-2 text-sm {% if status == value %}border-gray-900 bg-gray-900 text-white{% else %}border-gray-300 bg-white hover:bg-gray-100{% endif %}">{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+
+  <!-- Orders table: one row per order item -->
+  <div class="mt-5 overflow-x-auto rounded border border-gray-200 bg-white">
+    <table class="w-full text-left text-base">
+      <caption class="sr-only">Order items. Select a row to update its order status.</caption>
+      <thead class="bg-gray-100 text-sm text-gray-600">
+        <tr>
+          <th scope="col" class="px-4 py-3 font-medium">Order</th>
+          <th scope="col" class="px-4 py-3 font-medium">Table</th>
+          <th scope="col" class="px-4 py-3 font-medium">Item</th>
+          <th scope="col" class="px-4 py-3 font-medium">Qty</th>
+          <th scope="col" class="px-4 py-3 font-medium">Status</th>
+          <th scope="col" class="px-4 py-3 font-medium">Time</th>
+          <th scope="col" class="px-4 py-3"><span class="sr-only">Action</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+          <tr class="order-row h-20 cursor-pointer hover:bg-gray-50 {% ifchanged row.order_id %}border-t-2 border-gray-300{% else %}border-t border-gray-100{% endifchanged %}"
+              data-url="{% url 'order-status' row.order_id %}"
+              data-order="{{ row.order_id }}"
+              data-table="{{ row.order.table }}"
+              data-status="{{ row.order.status }}">
+            <td class="px-4 py-3 font-medium">#{{ row.order_id }}</td>
+            <td class="px-4 py-3">{{ row.order.table }}</td>
+            <td class="px-4 py-3">{{ row.menuitem.name }}</td>
+            <td class="px-4 py-3">{{ row.quantity }}</td>
+            <td class="px-4 py-3">
+              <span class="inline-block rounded px-3 py-1 text-sm font-medium
+                {% if row.order.status == 'p' %}bg-amber-100 text-amber-900
+                {% elif row.order.status == 'r' %}bg-green-100 text-green-900
+                {% else %}bg-gray-200 text-gray-800{% endif %}">
+                {{ row.order.get_status_display }}
+              </span>
+            </td>
+            <td class="px-4 py-3 text-gray-600">{{ row.order.created_at|date:"H:i" }}</td>
+            <td class="px-4 py-3 text-right">
+              <button type="button"
+                      class="rounded border border-gray-300 px-4 py-2 text-sm hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-900">
+                Update<span class="sr-only"> status of order #{{ row.order_id }}, {{ row.menuitem.name }}</span>
+              </button>
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="7" class="px-4 py-10 text-center text-gray-500">No orders to show.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Update status modal (native <dialog>: focus trap, Esc to close, focus returns to the button) -->
+  <dialog id="status-modal" aria-labelledby="status-title"
+          class="w-full max-w-md rounded p-0 backdrop:bg-black/50">
+    <form id="status-form" method="post" class="p-6">
+      {% csrf_token %}
+      <h2 id="status-title" class="text-lg font-semibold">Update order</h2>
+      <p id="status-sub" class="mt-1 text-sm text-gray-500"></p>
+
+      <fieldset class="mt-5">
+        <legend class="mb-2 text-sm font-medium">Status</legend>
+        <div class="space-y-2">
+          {% for radio in form.status %}
+            <label for="{{ radio.id_for_label }}"
+                   class="flex cursor-pointer items-center gap-3 rounded border border-gray-300 px-4 py-4 text-base hover:bg-gray-50 has-[:checked]:border-gray-900 has-[:checked]:bg-gray-100">
+              {{ radio.tag }}
+              <span>{{ radio.choice_label }}</span>
+            </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      <div class="mt-6 flex justify-end gap-2">
+        <button type="button" id="status-cancel" class="rounded border border-gray-300 px-4 py-2 text-sm hover:bg-gray-100">Cancel</button>
+        <button type="submit" class="rounded bg-gray-900 px-4 py-2 text-sm text-white hover:bg-gray-700">Save status</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    const modal = document.getElementById('status-modal');
+    const form = document.getElementById('status-form');
+    const sub = document.getElementById('status-sub');
+
+    // Row click (mouse) and the Update button (keyboard) both bubble up to the row
+    document.querySelectorAll('.order-row').forEach(row => {
+      row.addEventListener('click', () => {
+        form.action = row.dataset.url + window.location.search;
+        document.getElementById('status-title').textContent = 'Update order #' + row.dataset.order;
+        sub.textContent = row.dataset.table;
+        form.querySelectorAll('input[name="status"]').forEach(r => {
+          r.checked = (r.value === row.dataset.status);
+        });
+        modal.showModal();
+        const checked = form.querySelector('input[name="status"]:checked');
+        if (checked) checked.focus();
+      });
+    });
+
+    document.getElementById('status-cancel').onclick = () => modal.close();
+    // Click on the dark backdrop closes the modal
+    modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+  </script>
+{% endblock %}

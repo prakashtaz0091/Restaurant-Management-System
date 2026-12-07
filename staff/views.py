@@ -1,8 +1,12 @@
-from django.shortcuts import redirect, render
+from django.shortcuts import redirect, render, get_object_or_404
 from django.contrib.auth.decorators import login_required, user_passes_test
+from django.views.decorators.http import require_POST
 from accounts.utils import is_staff
-from .forms import MenuItemForm
-from core.models import MenuItem
+from .forms import MenuItemForm, OrderStatusForm
+from core.models import MenuItem, Order, OrderItem, Table
+from django.urls import reverse
+from django.utils.http import urlencode
+from .utils import _filters
 
 
 
@@ -25,3 +29,38 @@ def menu_items(request):
 
     items = MenuItem.objects.order_by("name")
     return render(request, "staff/menu.html", {"form": form, "items": items})
+
+
+def orders(request):
+    """One row per order item. Optional ?status=p|r|s and ?table=<id> filters."""
+    status, table = _filters(request)
+ 
+    rows = OrderItem.objects.select_related("menuitem", "order", "order__table")
+    if status:
+        rows = rows.filter(order__status=status)
+    if table:
+        rows = rows.filter(order__table_id=table)
+ 
+    return render(request, "staff/orders.html", {
+        "rows": rows.order_by("-order__created_at", "order_id", "id"),
+        "form": OrderStatusForm(),
+        "status": status,
+        "table": table,
+        "status_choices": Order.StatusChoice.choices,
+        "tables": Table.objects.all(),
+    })
+ 
+ 
+@require_POST
+def update_order_status(request, pk):
+    order = get_object_or_404(Order, pk=pk)
+    form = OrderStatusForm(request.POST, instance=order)
+    if form.is_valid():
+        form.save()
+ 
+    # Keep the active filters after saving
+    status, table = _filters(request)
+    params = {k: v for k, v in (("status", status), ("table", table)) if v}
+    url = reverse("orders")
+    return redirect(f"{url}?{urlencode(params)}" if params else url)
+ 

@@ -419,3 +419,709 @@ django.template.exceptions.TemplateSyntaxError: Template: /home/prakash/Desktop/
 2026-12-07 20:56:27,609 | INFO | django.server | "GET /staff/menu/ HTTP/1.1" 200 43787
 2026-12-07 20:56:27,684 | INFO | django.server | "GET /media/menu-items/photo-1796656279716.jpg HTTP/1.1" 200 38536
 2026-12-07 20:56:27,829 | INFO | django.server | "GET /media/menu-items/veg_momo.webp HTTP/1.1" 304 0
+2026-12-07 21:01:10,264 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 21:01:13,787 | INFO | django.server | "POST /accounts/logout/ HTTP/1.1" 302 0
+2026-12-07 21:01:13,817 | INFO | django.server | "GET /accounts/login/ HTTP/1.1" 200 49736
+2026-12-07 21:05:04,426 | INFO | django.server | "POST /accounts/login/ HTTP/1.1" 302 0
+2026-12-07 21:05:04,451 | INFO | django.server | "GET /staff/dashboard/ HTTP/1.1" 200 35535
+2026-12-07 21:05:06,155 | WARNING | django.request | Not Found: /orders/
+2026-12-07 21:05:06,155 | WARNING | django.server | "GET /orders/ HTTP/1.1" 404 35599
+2026-12-07 21:14:36,205 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 21:14:42,701 | INFO | django.server | "GET /staff/dashboard/ HTTP/1.1" 200 34355
+2026-12-07 21:14:44,111 | WARNING | django.request | Not Found: /orders/
+2026-12-07 21:14:44,112 | WARNING | django.server | "GET /orders/ HTTP/1.1" 404 35599
+2026-12-07 21:15:09,571 | INFO | django.server | "GET /staff/dashboard/ HTTP/1.1" 200 34361
+2026-12-07 21:15:10,554 | ERROR | django.request | Internal Server Error: /staff/orders/
+Traceback (most recent call last):
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/prakash/Desktop/yak-hotel/project/staff/views.py", line 43, in orders
+    return render(request, "orders.html", {
+        "rows": rows.order_by("-order__created_at", "order_id", "id"),
+    ...<2 lines>...
+        "status_choices": Order.StatusChoice.choices,
+    })
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: orders.html
+2026-12-07 21:15:10,590 | ERROR | django.server | "GET /staff/orders/ HTTP/1.1" 500 122642
+2026-12-07 21:15:26,802 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/staff/views.py changed, reloading.
+2026-12-07 21:15:27,924 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 21:15:29,384 | ERROR | django.request | Internal Server Error: /staff/orders/
+Traceback (most recent call last):
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/prakash/Desktop/yak-hotel/project/staff/views.py", line 43, in orders
+    return render(request, "staff/orders.html", {
+        "rows": rows.order_by("-order__created_at", "order_id", "id"),
+    ...<2 lines>...
+        "status_choices": Order.StatusChoice.choices,
+    })
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 174, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 160, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 66, in render
+    result = block.nodelist.render(context)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/defaulttags.py", line 249, in render
+    nodelist.append(node.render_annotated(context))
+                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/defaulttags.py", line 511, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/urls/base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/urls/resolvers.py", line 842, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'order-status' with arguments '(None,)' not found. 1 pattern(s) tried: ['staff/orders/(?P<pk>[0-9]+)/status/\\Z']
+2026-12-07 21:15:29,466 | ERROR | django.server | "GET /staff/orders/ HTTP/1.1" 500 236291
+2026-12-07 21:15:35,745 | INFO | django.server | "GET /staff/dashboard/ HTTP/1.1" 200 34359
+2026-12-07 21:15:36,561 | ERROR | django.request | Internal Server Error: /staff/orders/
+Traceback (most recent call last):
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/prakash/Desktop/yak-hotel/project/staff/views.py", line 43, in orders
+    return render(request, "staff/orders.html", {
+        "rows": rows.order_by("-order__created_at", "order_id", "id"),
+    ...<2 lines>...
+        "status_choices": Order.StatusChoice.choices,
+    })
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 174, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 160, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 66, in render
+    result = block.nodelist.render(context)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/defaulttags.py", line 249, in render
+    nodelist.append(node.render_annotated(context))
+                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/defaulttags.py", line 511, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/urls/base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/urls/resolvers.py", line 842, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'order-status' with arguments '(None,)' not found. 1 pattern(s) tried: ['staff/orders/(?P<pk>[0-9]+)/status/\\Z']
+2026-12-07 21:15:36,624 | ERROR | django.server | "GET /staff/orders/ HTTP/1.1" 500 236291
+2026-12-07 21:17:21,900 | ERROR | django.request | Internal Server Error: /staff/orders/
+Traceback (most recent call last):
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/prakash/Desktop/yak-hotel/project/staff/views.py", line 43, in orders
+    return render(request, "staff/orders.html", {
+        "rows": rows.order_by("-order__created_at", "order_id", "id"),
+    ...<2 lines>...
+        "status_choices": Order.StatusChoice.choices,
+    })
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 174, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 160, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 66, in render
+    result = block.nodelist.render(context)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/defaulttags.py", line 249, in render
+    nodelist.append(node.render_annotated(context))
+                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/defaulttags.py", line 511, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/urls/base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/urls/resolvers.py", line 842, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'order-status' with arguments '('',)' not found. 1 pattern(s) tried: ['staff/orders/(?P<pk>[0-9]+)/status/\\Z']
+2026-12-07 21:17:21,971 | ERROR | django.server | "GET /staff/orders/ HTTP/1.1" 500 236391
+2026-12-07 21:18:04,113 | ERROR | django.request | Internal Server Error: /staff/orders/
+Traceback (most recent call last):
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/prakash/Desktop/yak-hotel/project/staff/views.py", line 43, in orders
+    return render(request, "staff/orders.html", {
+        "rows": rows.order_by("-order__created_at", "order_id", "id"),
+    ...<2 lines>...
+        "status_choices": Order.StatusChoice.choices,
+    })
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 174, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 160, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 66, in render
+    result = block.nodelist.render(context)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/defaulttags.py", line 249, in render
+    nodelist.append(node.render_annotated(context))
+                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/defaulttags.py", line 511, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/urls/base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/urls/resolvers.py", line 842, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'order-status' with arguments '('',)' not found. 1 pattern(s) tried: ['staff/orders/(?P<pk>[0-9]+)/status/\\Z']
+2026-12-07 21:18:04,181 | ERROR | django.server | "GET /staff/orders/ HTTP/1.1" 500 236391
+2026-12-07 21:18:04,560 | ERROR | django.request | Internal Server Error: /staff/orders/
+Traceback (most recent call last):
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/prakash/Desktop/yak-hotel/project/staff/views.py", line 43, in orders
+    return render(request, "staff/orders.html", {
+        "rows": rows.order_by("-order__created_at", "order_id", "id"),
+    ...<2 lines>...
+        "status_choices": Order.StatusChoice.choices,
+    })
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 174, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 160, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 66, in render
+    result = block.nodelist.render(context)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/defaulttags.py", line 249, in render
+    nodelist.append(node.render_annotated(context))
+                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/defaulttags.py", line 511, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/urls/base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/urls/resolvers.py", line 842, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'order-status' with arguments '('',)' not found. 1 pattern(s) tried: ['staff/orders/(?P<pk>[0-9]+)/status/\\Z']
+2026-12-07 21:18:04,655 | ERROR | django.server | "GET /staff/orders/ HTTP/1.1" 500 236391
+2026-12-07 21:18:04,820 | ERROR | django.request | Internal Server Error: /staff/orders/
+Traceback (most recent call last):
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/prakash/Desktop/yak-hotel/project/staff/views.py", line 43, in orders
+    return render(request, "staff/orders.html", {
+        "rows": rows.order_by("-order__created_at", "order_id", "id"),
+    ...<2 lines>...
+        "status_choices": Order.StatusChoice.choices,
+    })
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 174, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 160, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 66, in render
+    result = block.nodelist.render(context)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/defaulttags.py", line 249, in render
+    nodelist.append(node.render_annotated(context))
+                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/defaulttags.py", line 511, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/urls/base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/urls/resolvers.py", line 842, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'order-status' with arguments '('',)' not found. 1 pattern(s) tried: ['staff/orders/(?P<pk>[0-9]+)/status/\\Z']
+2026-12-07 21:18:04,881 | ERROR | django.server | "GET /staff/orders/ HTTP/1.1" 500 236391
+2026-12-07 21:18:05,088 | ERROR | django.request | Internal Server Error: /staff/orders/
+Traceback (most recent call last):
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/prakash/Desktop/yak-hotel/project/staff/views.py", line 43, in orders
+    return render(request, "staff/orders.html", {
+        "rows": rows.order_by("-order__created_at", "order_id", "id"),
+    ...<2 lines>...
+        "status_choices": Order.StatusChoice.choices,
+    })
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 174, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 160, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 66, in render
+    result = block.nodelist.render(context)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/defaulttags.py", line 249, in render
+    nodelist.append(node.render_annotated(context))
+                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/defaulttags.py", line 511, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/urls/base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/urls/resolvers.py", line 842, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'order-status' with arguments '('',)' not found. 1 pattern(s) tried: ['staff/orders/(?P<pk>[0-9]+)/status/\\Z']
+2026-12-07 21:18:05,152 | ERROR | django.server | "GET /staff/orders/ HTTP/1.1" 500 236391
+2026-12-07 21:19:05,791 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 21:19:09,348 | ERROR | django.request | Internal Server Error: /staff/orders/
+Traceback (most recent call last):
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/prakash/Desktop/yak-hotel/project/staff/views.py", line 43, in orders
+    return render(request, "staff/orders.html", {
+        "rows": rows.order_by("-order__created_at", "order_id", "id"),
+    ...<2 lines>...
+        "status_choices": Order.StatusChoice.choices,
+    })
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 174, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 160, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 66, in render
+    result = block.nodelist.render(context)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/defaulttags.py", line 249, in render
+    nodelist.append(node.render_annotated(context))
+                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/defaulttags.py", line 511, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/urls/base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/urls/resolvers.py", line 842, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'order-status' with arguments '(None,)' not found. 1 pattern(s) tried: ['staff/orders/(?P<pk>[0-9]+)/status/\\Z']
+2026-12-07 21:19:09,435 | ERROR | django.server | "GET /staff/orders/ HTTP/1.1" 500 236556
+2026-12-07 21:19:09,481 | INFO | django.server | "GET /static/debug_toolbar/img/Green.svg HTTP/1.1" 200 1029
+2026-12-07 21:19:09,482 | INFO | django.server | "GET /static/debug_toolbar/img/Coloured-Light.svg HTTP/1.1" 200 8697
+2026-12-07 21:19:09,487 | INFO | django.server | "GET /static/debug_toolbar/css/print.css HTTP/1.1" 200 43
+2026-12-07 21:19:09,488 | INFO | django.server | "GET /static/debug_toolbar/css/toolbar.css HTTP/1.1" 200 34333
+2026-12-07 21:19:09,488 | INFO | django.server | "GET /static/debug_toolbar/js/toolbar.js HTTP/1.1" 200 14955
+2026-12-07 21:19:09,493 | INFO | django.server | "GET /static/debug_toolbar/js/utils.js HTTP/1.1" 200 5041
+2026-12-07 21:19:09,594 | WARNING | django.request | Not Found: /favicon.ico
+2026-12-07 21:19:09,595 | WARNING | django.server | "GET /favicon.ico HTTP/1.1" 404 35615
+2026-12-07 21:19:49,702 | INFO | django.server | "GET /staff/orders/ HTTP/1.1" 200 99700
+2026-12-07 21:20:32,191 | ERROR | django.request | Internal Server Error: /staff/orders/
+Traceback (most recent call last):
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/prakash/Desktop/yak-hotel/project/staff/views.py", line 43, in orders
+    return render(request, "staff/orders.html", {
+        "rows": rows.order_by("-order__created_at", "order_id", "id"),
+    ...<2 lines>...
+        "status_choices": Order.StatusChoice.choices,
+    })
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 174, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 160, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 66, in render
+    result = block.nodelist.render(context)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/defaulttags.py", line 249, in render
+    nodelist.append(node.render_annotated(context))
+                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/defaulttags.py", line 511, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/urls/base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/urls/resolvers.py", line 842, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'order-status' with arguments '(None,)' not found. 1 pattern(s) tried: ['staff/orders/(?P<pk>[0-9]+)/status/\\Z']
+2026-12-07 21:20:32,270 | ERROR | django.server | "GET /staff/orders/ HTTP/1.1" 500 236291
+2026-12-07 21:21:34,371 | INFO | django.server | "GET /staff/orders/ HTTP/1.1" 200 99700
+2026-12-07 21:21:34,438 | INFO | django.server | "GET /static/debug_toolbar/img/Green.svg HTTP/1.1" 200 1029
+2026-12-07 21:21:34,439 | INFO | django.server | "GET /static/debug_toolbar/img/Coloured-Light.svg HTTP/1.1" 200 8697
+2026-12-07 21:21:34,655 | INFO | django.server | "GET /static/debug_toolbar/css/print.css HTTP/1.1" 200 43
+2026-12-07 21:21:34,658 | INFO | django.server | "GET /static/debug_toolbar/css/toolbar.css HTTP/1.1" 200 34333
+2026-12-07 21:21:34,664 | INFO | django.server | "GET /static/debug_toolbar/js/toolbar.js HTTP/1.1" 200 14955
+2026-12-07 21:21:34,688 | INFO | django.server | "GET /static/debug_toolbar/js/utils.js HTTP/1.1" 200 5041
+2026-12-07 21:21:34,762 | WARNING | django.request | Not Found: /favicon.ico
+2026-12-07 21:21:34,763 | WARNING | django.server | "GET /favicon.ico HTTP/1.1" 404 35615
+2026-12-07 21:23:29,471 | INFO | django.server | "GET /staff/orders/ HTTP/1.1" 200 100851
+2026-12-07 21:23:29,681 | INFO | django.server | "GET /static/debug_toolbar/img/Coloured-Light.svg HTTP/1.1" 200 8697
+2026-12-07 21:23:29,682 | INFO | django.server | "GET /static/debug_toolbar/img/Green.svg HTTP/1.1" 200 1029
+2026-12-07 21:23:29,773 | INFO | django.server | "GET /static/debug_toolbar/css/print.css HTTP/1.1" 200 43
+2026-12-07 21:23:29,773 | INFO | django.server | "GET /static/debug_toolbar/css/toolbar.css HTTP/1.1" 200 34333
+2026-12-07 21:23:29,774 | INFO | django.server | "GET /static/debug_toolbar/js/toolbar.js HTTP/1.1" 200 14955
+2026-12-07 21:23:29,864 | WARNING | django.request | Not Found: /favicon.ico
+2026-12-07 21:23:29,865 | WARNING | django.server | "GET /favicon.ico HTTP/1.1" 404 35615
+2026-12-07 21:23:30,048 | INFO | django.server | "GET /static/debug_toolbar/js/utils.js HTTP/1.1" 200 5041
+2026-12-07 21:24:49,431 | INFO | django.server | "POST /staff/orders/60/status/ HTTP/1.1" 302 0
+2026-12-07 21:24:49,473 | INFO | django.server | "GET /staff/orders/ HTTP/1.1" 200 100843
+2026-12-07 21:24:57,908 | INFO | django.server | "POST /staff/orders/60/status/ HTTP/1.1" 302 0
+2026-12-07 21:24:57,955 | INFO | django.server | "GET /staff/orders/ HTTP/1.1" 200 100807
+2026-12-07 21:25:13,923 | INFO | django.server | "GET /staff/orders/?status=p HTTP/1.1" 200 93178
+2026-12-07 21:25:15,036 | INFO | django.server | "GET /staff/orders/?status=r HTTP/1.1" 200 49785
+2026-12-07 21:25:16,653 | INFO | django.server | "GET /staff/orders/?status=s HTTP/1.1" 200 51915
+2026-12-07 21:25:18,617 | INFO | django.server | "GET /staff/orders/ HTTP/1.1" 200 100807
+2026-12-07 21:25:56,687 | INFO | django.server | "GET /staff/orders/ HTTP/1.1" 200 91984
+2026-12-07 21:26:09,871 | INFO | django.server | "GET /staff/orders/?status=p HTTP/1.1" 200 84337
+2026-12-07 21:30:17,159 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/staff/views.py changed, reloading.
+2026-12-07 21:30:18,348 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 21:30:33,105 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/staff/views.py changed, reloading.
+2026-12-07 21:30:34,106 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 21:30:48,867 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/staff/views.py changed, reloading.
+2026-12-07 21:30:49,879 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 21:32:03,737 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/staff/views.py changed, reloading.
+2026-12-07 21:32:04,764 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 21:32:19,549 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/staff/utils.py changed, reloading.
+2026-12-07 21:32:20,613 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 21:32:30,552 | ERROR | django.request | Internal Server Error: /staff/orders/
+Traceback (most recent call last):
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/prakash/Desktop/yak-hotel/project/staff/views.py", line 44, in orders
+    return render(request, "orders.html", {
+        "rows": rows.order_by("-order__created_at", "order_id", "id"),
+    ...<4 lines>...
+        "tables": Table.objects.all(),
+    })
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: orders.html
+2026-12-07 21:32:30,600 | ERROR | django.server | "GET /staff/orders/?status=p HTTP/1.1" 500 124223
+2026-12-07 21:32:47,718 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/staff/views.py changed, reloading.
+2026-12-07 21:32:48,745 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 21:32:50,886 | INFO | django.server | "GET /staff/orders/?status=p HTTP/1.1" 200 86289
+2026-12-07 21:32:59,337 | INFO | django.server | "GET /staff/orders/?status=p&table=1 HTTP/1.1" 200 79645
+2026-12-07 21:33:10,642 | INFO | django.server | "GET /staff/orders/?status=p&table=4 HTTP/1.1" 200 40829
+2026-12-07 21:33:15,622 | INFO | django.server | "GET /staff/orders/?status=p&table=2 HTTP/1.1" 200 40829
+2026-12-07 21:33:21,103 | INFO | django.server | "GET /staff/orders/?status=p&table=3 HTTP/1.1" 200 40829
+2026-12-07 21:33:24,529 | INFO | django.server | "GET /staff/orders/?status=p&table=5 HTTP/1.1" 200 40829
+2026-12-07 21:33:27,320 | INFO | django.server | "GET /staff/orders/?status=p&table=7 HTTP/1.1" 200 47410

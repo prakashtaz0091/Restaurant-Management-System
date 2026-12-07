@@ -1,5 +1,5 @@
 from django import forms
-from core.models import MenuItem
+from core.models import MenuItem, Order
 
 INPUT = "w-full rounded border border-gray-300 px-3 py-2 text-sm focus:border-gray-500 focus:outline-none"
 
@@ -21,3 +21,12 @@ class MenuItemForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         # The model has null=True but not blank=True, so the form would require an image.
         self.fields["image"].required = False
+        
+        
+
+class OrderStatusForm(forms.ModelForm):
+    class Meta:
+        model = Order
+        fields = ["status"]
+        widgets = {"status": forms.RadioSelect()}
+ 
