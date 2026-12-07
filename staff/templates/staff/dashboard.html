@@ -5,14 +5,14 @@
 {% block content %}
   <h1 class="text-2xl font-semibold">Kitchen dashboard</h1>
   <p class="mt-1 text-sm text-gray-500">What would you like to do?</p>
-
+ 
   <div class="mt-6 grid gap-4 sm:grid-cols-2 max-w-2xl">
     <a href="/orders/" class="rounded border border-gray-200 bg-white p-5 hover:border-gray-400">
       <div class="font-medium">View orders</div>
       <div class="mt-1 text-sm text-gray-500">See incoming and in-progress orders.</div>
     </a>
-
-    <a href="/menu/add/" class="rounded border border-gray-200 bg-white p-5 hover:border-gray-400">
+ 
+    <a href="{% url 'menu' %}" class="rounded border border-gray-200 bg-white p-5 hover:border-gray-400">
       <div class="font-medium">Add menu item</div>
       <div class="mt-1 text-sm text-gray-500">Create a new dish for the menu.</div>
     </a>

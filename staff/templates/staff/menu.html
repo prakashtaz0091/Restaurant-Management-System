@@ -1,0 +1,167 @@
+{% extends "staff/base.html" %}
+
+{% block title %}Menu{% endblock %}
+
+{% block content %}
+  <h1 class="text-2xl font-semibold">Menu</h1>
+
+  <!-- Add menu item -->
+  <section id="add" class="mt-6 max-w-2xl rounded border border-gray-200 bg-white p-5">
+    <h2 class="font-medium">Add menu item</h2>
+
+    <form method="post" enctype="multipart/form-data" class="mt-4 space-y-4">
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <p class="text-sm text-red-600">{{ form.non_field_errors }}</p>
+      {% endif %}
+
+      <div>
+        <label for="{{ form.name.id_for_label }}" class="mb-1 block text-sm">Name</label>
+        {{ form.name }}
+        {% for e in form.name.errors %}<p class="mt-1 text-xs text-red-600">{{ e }}</p>{% endfor %}
+      </div>
+
+      <div>
+        <label for="{{ form.price.id_for_label }}" class="mb-1 block text-sm">Price</label>
+        {{ form.price }}
+        {% for e in form.price.errors %}<p class="mt-1 text-xs text-red-600">{{ e }}</p>{% endfor %}
+      </div>
+
+      <div>
+        <label for="{{ form.description.id_for_label }}" class="mb-1 block text-sm">Description</label>
+        {{ form.description }}
+        {% for e in form.description.errors %}<p class="mt-1 text-xs text-red-600">{{ e }}</p>{% endfor %}
+      </div>
+
+      <!-- Image: upload or camera -->
+      <div>
+        <span class="mb-1 block text-sm">Image</span>
+        {{ form.image }}
+
+        <div class="flex items-center gap-3">
+          <img id="preview" class="hidden h-20 w-20 rounded object-cover" alt="Selected image preview">
+          <button type="button" id="btn-upload" class="rounded border border-gray-300 px-3 py-2 text-sm hover:bg-gray-100">Upload photo</button>
+          <button type="button" id="btn-camera" class="rounded border border-gray-300 px-3 py-2 text-sm hover:bg-gray-100">Open camera</button>
+        </div>
+        {% for e in form.image.errors %}<p class="mt-1 text-xs text-red-600">{{ e }}</p>{% endfor %}
+      </div>
+
+      <label class="flex items-center gap-2 text-sm">
+        {{ form.is_popular }} Mark as popular
+      </label>
+
+      <button type="submit" class="rounded bg-gray-900 px-4 py-2 text-sm text-white hover:bg-gray-700">Add item</button>
+    </form>
+  </section>
+
+  <!-- Menu list -->
+  <section class="mt-8 max-w-2xl">
+    <h2 class="font-medium">All items</h2>
+
+    {% if items %}
+      <ul class="mt-3 divide-y divide-gray-200 rounded border border-gray-200 bg-white">
+        {% for item in items %}
+          <li class="flex items-center gap-4 p-4">
+            {% if item.image %}
+              <img src="{{ item.image.url }}" alt="{{ item.name }}" class="h-14 w-14 rounded object-cover">
+            {% else %}
+              <div class="flex h-14 w-14 items-center justify-center rounded bg-gray-100 text-gray-400">🍽️</div>
+            {% endif %}
+
+            <div class="flex-1">
+              <div class="font-medium">
+                {{ item.name }}
+                {% if item.is_popular %}<span class="ml-2 rounded bg-amber-100 px-2 py-0.5 text-xs text-amber-800">Popular</span>{% endif %}
+              </div>
+              {% if item.description %}<p class="text-sm text-gray-500">{{ item.description }}</p>{% endif %}
+            </div>
+
+            <div class="text-sm font-medium">{{ item.price }}</div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="mt-3 text-sm text-gray-500">No menu items yet. Add your first item above.</p>
+    {% endif %}
+  </section>
+
+  <!-- Camera modal -->
+  <div id="camera-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4">
+    <div class="w-full max-w-md rounded bg-white p-4">
+      <video id="video" autoplay playsinline muted class="w-full rounded bg-black"></video>
+      <p id="camera-error" class="mt-2 hidden text-sm text-red-600"></p>
+      <div class="mt-3 flex justify-end gap-2">
+        <button type="button" id="camera-cancel" class="rounded border border-gray-300 px-3 py-2 text-sm hover:bg-gray-100">Cancel</button>
+        <button type="button" id="camera-capture" class="rounded bg-gray-900 px-3 py-2 text-sm text-white hover:bg-gray-700">Take photo</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const upload = document.getElementById('{{ form.image.id_for_label }}');
+    const preview = document.getElementById('preview');
+    const modal = document.getElementById('camera-modal');
+    const video = document.getElementById('video');
+    const camError = document.getElementById('camera-error');
+    const captureBtn = document.getElementById('camera-capture');
+    let stream = null;
+
+    function setFile(file) {
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      upload.files = dt.files;
+      showPreview(file);
+    }
+
+    function showPreview(file) {
+      if (!file) return;
+      preview.src = URL.createObjectURL(file);
+      preview.classList.remove('hidden');
+    }
+
+    document.getElementById('btn-upload').onclick = () => upload.click();
+    upload.onchange = () => showPreview(upload.files[0]);
+
+    async function openCamera() {
+      camError.classList.add('hidden');
+      captureBtn.disabled = false;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      try {
+        // Browser shows its permission prompt here
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+        video.srcObject = stream;
+      } catch (err) {
+        captureBtn.disabled = true;
+        camError.textContent = err.name === 'NotAllowedError'
+          ? 'Camera access was blocked. Allow it in your browser settings and try again.'
+          : 'Could not start the camera. Use "Upload photo" instead.';
+        camError.classList.remove('hidden');
+      }
+    }
+
+    function closeCamera() {
+      if (stream) stream.getTracks().forEach(t => t.stop());
+      stream = null;
+      video.srcObject = null;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function takePhoto() {
+      const canvas = document.createElement('canvas');
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext('2d').drawImage(video, 0, 0);
+      canvas.toBlob(blob => {
+        if (blob) setFile(new File([blob], 'photo-' + Date.now() + '.jpg', { type: 'image/jpeg' }));
+        closeCamera();
+      }, 'image/jpeg', 0.9);
+    }
+
+    document.getElementById('btn-camera').onclick = openCamera;
+    document.getElementById('camera-cancel').onclick = closeCamera;
+    captureBtn.onclick = takePhoto;
+  </script>
+{% endblock %}

@@ -398,3 +398,24 @@ django.template.exceptions.TemplateSyntaxError: Template: /home/prakash/Desktop/
 2026-12-07 20:44:08,834 | INFO | django.server | "GET /staff/dashboard/ HTTP/1.1" 200 35531
 2026-12-07 20:44:15,055 | WARNING | django.request | Not Found: /menu/add/
 2026-12-07 20:44:15,055 | WARNING | django.server | "GET /menu/add/ HTTP/1.1" 404 35607
+2026-12-07 20:52:27,081 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 20:52:34,095 | INFO | django.server | "GET /staff/dashboard/ HTTP/1.1" 200 34353
+2026-12-07 20:52:37,631 | WARNING | django.request | Not Found: /menu/
+2026-12-07 20:52:37,632 | WARNING | django.server | "GET /menu/ HTTP/1.1" 404 35591
+2026-12-07 20:53:07,772 | INFO | django.server | "GET /staff/dashboard/ HTTP/1.1" 200 34353
+2026-12-07 20:53:08,256 | INFO | django.server | "GET /staff/dashboard/ HTTP/1.1" 200 34353
+2026-12-07 20:53:09,111 | INFO | django.server | "GET /staff/menu/ HTTP/1.1" 200 40437
+2026-12-07 20:53:09,175 | INFO | django.server | "GET /media/menu-items/haka_noodles.webp HTTP/1.1" 200 34898
+2026-12-07 20:53:09,194 | INFO | django.server | "GET /media/menu-items/burger-hamburger-cheeseburger-fastfood-web-banner-with-copy-space-generative_os8i1K4.webp HTTP/1.1" 200 19046
+2026-12-07 20:53:09,195 | INFO | django.server | "GET /media/menu-items/veg-steam-momo-nepalese-traditional-dish-momo-stuffed-with-vegetables-and-th_CZMlXUf.webp HTTP/1.1" 200 10724
+2026-12-07 20:53:09,215 | INFO | django.server | "GET /media/menu-items/360_F_1555985618_iD4mk8vhsraIAFf2TmO7JXdryPLThbZr.webp HTTP/1.1" 200 24812
+2026-12-07 20:53:09,222 | INFO | django.server | "GET /media/menu-items/jeans.jpg HTTP/1.1" 200 1185197
+2026-12-07 20:53:35,897 | INFO | django.server | "POST /staff/menu/ HTTP/1.1" 302 0
+2026-12-07 20:53:35,914 | INFO | django.server | "GET /staff/menu/ HTTP/1.1" 200 41032
+2026-12-07 20:53:35,982 | INFO | django.server | "GET /media/menu-items/veg_momo.webp HTTP/1.1" 200 63764
+2026-12-07 20:56:08,327 | INFO | django.server | "GET /staff/menu/ HTTP/1.1" 200 43181
+2026-12-07 20:56:08,508 | INFO | django.server | "GET /media/menu-items/veg_momo.webp HTTP/1.1" 304 0
+2026-12-07 20:56:27,589 | INFO | django.server | "POST /staff/menu/ HTTP/1.1" 302 0
+2026-12-07 20:56:27,609 | INFO | django.server | "GET /staff/menu/ HTTP/1.1" 200 43787
+2026-12-07 20:56:27,684 | INFO | django.server | "GET /media/menu-items/photo-1796656279716.jpg HTTP/1.1" 200 38536
+2026-12-07 20:56:27,829 | INFO | django.server | "GET /media/menu-items/veg_momo.webp HTTP/1.1" 304 0
