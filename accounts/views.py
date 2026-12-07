@@ -10,6 +10,7 @@ from django.views.decorators.http import require_POST, require_GET
 from .utils import EmailVerification
 from django.contrib.auth import get_user_model
 from .tasks import send_verification_email
+from .models import Profile
 
 User = get_user_model()   
 
@@ -17,22 +18,31 @@ User = get_user_model()
 @require_GET
 def verify_email(request, token):
     result = EmailVerification.verify_token(token=token)
-    print(result)
-    if result is None:
+
+    if not result:
         messages.error(request, "Email verification failed, please re-try")
-    elif request.user.is_authenticated:
-        if request.user.email == result.get('email') and request.user.id == result.get('user_id'):
-            request.user.profile.is_email_verified = True
-            request.user.profile.save()
-            messages.success(request, "Email verified")
-        else:
+        return redirect("home")
+
+    user_id = result.get("user_id")
+    email = result.get("email")
+
+    if request.user.is_authenticated:
+        if request.user.id != user_id or request.user.email != email:
             messages.error(request, "Email verification failed, please re-try")
+            return redirect("home")
+
+        user = request.user
     else:
-        user = get_object_or_404(User, email=result.get('email'))
-        user.profile.is_email_verified = True
-        user.profile.save()
-        messages.success(request, "Email verified")
-        
+        user = get_object_or_404(User, id=user_id, email=email)
+
+    profile, _ = Profile.objects.get_or_create(user=user)
+
+    if profile.is_email_verified:
+        messages.info(request, "Email is already verified")
+    else:
+        profile.is_email_verified = True
+        profile.save(update_fields=["is_email_verified"])
+        messages.success(request, "Email verified successfully")
         
     return redirect("profile-page")
 
