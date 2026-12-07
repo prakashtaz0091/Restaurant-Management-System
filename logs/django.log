@@ -8,3 +8,90 @@
 2026-12-03 21:03:10,393 | INFO | django.server | "GET /static/debug_toolbar/js/utils.js HTTP/1.1" 200 5041
 2026-12-03 21:03:10,491 | WARNING | django.request | Not Found: /favicon.ico
 2026-12-03 21:03:10,491 | WARNING | django.server | "GET /favicon.ico HTTP/1.1" 404 35466
+2026-12-07 18:28:16,131 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 18:28:20,924 | INFO | django.server | "GET / HTTP/1.1" 200 53543
+2026-12-07 18:28:20,949 | INFO | django.server | "GET /static/debug_toolbar/js/toolbar.js HTTP/1.1" 304 0
+2026-12-07 18:28:20,991 | INFO | django.server | "GET /static/debug_toolbar/css/toolbar.css HTTP/1.1" 304 0
+2026-12-07 18:28:20,992 | INFO | django.server | "GET /static/debug_toolbar/img/Green.svg HTTP/1.1" 304 0
+2026-12-07 18:28:20,992 | INFO | django.server | "GET /static/debug_toolbar/img/Coloured-Light.svg HTTP/1.1" 304 0
+2026-12-07 18:28:21,010 | INFO | django.server | "GET /static/debug_toolbar/css/print.css HTTP/1.1" 304 0
+2026-12-07 18:28:21,066 | INFO | django.server | "GET /static/debug_toolbar/js/utils.js HTTP/1.1" 304 0
+2026-12-07 18:28:22,414 | WARNING | django.request | Not Found: /favicon.ico
+2026-12-07 18:28:22,414 | WARNING | django.server | "GET /favicon.ico HTTP/1.1" 404 35466
+2026-12-07 18:28:55,487 | WARNING | django.request | Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-12-07 18:28:55,488 | WARNING | django.server | "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 35614
+2026-12-07 18:29:03,574 | INFO | django.server | "GET / HTTP/1.1" 200 53541
+2026-12-07 18:29:03,652 | WARNING | django.request | Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-12-07 18:29:03,652 | WARNING | django.server | "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 35614
+2026-12-07 18:29:19,735 | INFO | django.server | "GET / HTTP/1.1" 200 53541
+2026-12-07 18:31:18,260 | INFO | django.server | "GET / HTTP/1.1" 200 53475
+2026-12-07 18:31:18,275 | WARNING | django.server | "GET /static/core/images/hero.png HTTP/1.1" 404 1874
+2026-12-07 18:31:19,279 | INFO | django.server | "GET / HTTP/1.1" 200 53475
+2026-12-07 18:31:19,297 | WARNING | django.server | "GET /static/core/images/hero.png HTTP/1.1" 404 1874
+2026-12-07 18:31:19,979 | INFO | django.server | "GET / HTTP/1.1" 200 53475
+2026-12-07 18:31:19,993 | WARNING | django.server | "GET /static/core/images/hero.png HTTP/1.1" 404 1874
+2026-12-07 18:31:25,547 | INFO | django.server | "GET / HTTP/1.1" 200 53475
+2026-12-07 18:31:25,560 | WARNING | django.server | "GET /static/core/images/hero.png HTTP/1.1" 404 1874
+2026-12-07 18:31:26,861 | INFO | django.server | "GET / HTTP/1.1" 200 53475
+2026-12-07 18:31:26,875 | WARNING | django.server | "GET /static/core/images/hero.png HTTP/1.1" 404 1874
+2026-12-07 18:31:26,882 | INFO | django.server | "GET /static/debug_toolbar/js/toolbar.js HTTP/1.1" 200 14955
+2026-12-07 18:31:26,917 | INFO | django.server | "GET /static/debug_toolbar/img/Green.svg HTTP/1.1" 200 1029
+2026-12-07 18:31:26,917 | INFO | django.server | "GET /static/debug_toolbar/css/toolbar.css HTTP/1.1" 200 34333
+2026-12-07 18:31:26,917 | INFO | django.server | "GET /static/debug_toolbar/img/Coloured-Light.svg HTTP/1.1" 200 8697
+2026-12-07 18:31:26,921 | INFO | django.server | "GET /static/debug_toolbar/css/print.css HTTP/1.1" 200 43
+2026-12-07 18:31:26,961 | INFO | django.server | "GET /static/debug_toolbar/js/utils.js HTTP/1.1" 200 5041
+2026-12-07 18:31:27,180 | WARNING | django.request | Not Found: /favicon.ico
+2026-12-07 18:31:27,180 | WARNING | django.server | "GET /favicon.ico HTTP/1.1" 404 35464
+2026-12-07 18:32:15,796 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/project/settings.py changed, reloading.
+2026-12-07 18:32:16,407 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 18:32:19,131 | INFO | django.server | "GET / HTTP/1.1" 200 53477
+2026-12-07 18:32:19,189 | INFO | django.server | "GET /static/core/images/hero.png HTTP/1.1" 200 4951567
+2026-12-07 18:32:23,304 | INFO | django.server | "GET / HTTP/1.1" 200 53475
+2026-12-07 18:32:24,231 | INFO | django.server | "GET / HTTP/1.1" 200 53475
+2026-12-07 18:34:59,083 | INFO | django.server | "GET / HTTP/1.1" 200 56405
+2026-12-07 18:34:59,099 | INFO | django.server | "GET /static/core/images/hero.png HTTP/1.1" 304 0
+2026-12-07 18:36:15,393 | WARNING | django.request | Not Found: /.well-known/appspecific/com.chrome.devtools.json
+2026-12-07 18:36:15,393 | WARNING | django.server | "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 35614
+2026-12-07 18:38:13,376 | INFO | django.server | "GET / HTTP/1.1" 200 56403
+2026-12-07 18:38:13,389 | INFO | django.server | "GET /static/core/images/hero.png HTTP/1.1" 304 0
+2026-12-07 18:38:14,414 | INFO | django.server | "GET / HTTP/1.1" 200 56469
+2026-12-07 18:38:16,190 | INFO | django.server | "GET / HTTP/1.1" 200 56469
+2026-12-07 18:38:46,338 | INFO | django.server | "GET / HTTP/1.1" 200 56469
+2026-12-07 18:39:24,941 | INFO | django.server | "GET / HTTP/1.1" 200 56469
+2026-12-07 18:39:24,990 | INFO | django.server | "GET /static/debug_toolbar/js/toolbar.js HTTP/1.1" 200 14955
+2026-12-07 18:39:24,998 | INFO | django.server | "GET /static/core/images/hero.png HTTP/1.1" 200 4951567
+2026-12-07 18:39:25,217 | INFO | django.server | "GET /static/debug_toolbar/img/Coloured-Light.svg HTTP/1.1" 200 8697
+2026-12-07 18:39:25,217 | INFO | django.server | "GET /static/debug_toolbar/img/Green.svg HTTP/1.1" 200 1029
+2026-12-07 18:39:25,217 | INFO | django.server | "GET /static/debug_toolbar/css/toolbar.css HTTP/1.1" 200 34333
+2026-12-07 18:39:25,234 | INFO | django.server | "GET /static/debug_toolbar/css/print.css HTTP/1.1" 200 43
+2026-12-07 18:39:25,237 | INFO | django.server | "GET /static/debug_toolbar/js/utils.js HTTP/1.1" 200 5041
+2026-12-07 18:39:25,471 | WARNING | django.request | Not Found: /favicon.ico
+2026-12-07 18:39:25,471 | WARNING | django.server | "GET /favicon.ico HTTP/1.1" 404 35464
+2026-12-07 18:40:08,811 | INFO | django.server | "GET / HTTP/1.1" 200 56059
+2026-12-07 18:41:45,730 | INFO | django.server | "POST /i18n/setlang/ HTTP/1.1" 302 0
+2026-12-07 18:41:45,743 | INFO | django.server | "GET / HTTP/1.1" 200 56107
+2026-12-07 18:41:45,846 | INFO | django.server | "GET /static/core/images/hero.png HTTP/1.1" 304 0
+2026-12-07 18:52:02,379 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 18:52:05,412 | INFO | django.server | "GET / HTTP/1.1" 200 56168
+2026-12-07 18:52:05,430 | INFO | django.server | "GET /static/core/images/hero.png HTTP/1.1" 304 0
+2026-12-07 18:52:05,980 | INFO | django.server | "GET / HTTP/1.1" 200 56168
+2026-12-07 18:52:06,202 | INFO | django.server | "GET / HTTP/1.1" 200 56166
+2026-12-07 18:52:06,355 | INFO | django.server | "GET / HTTP/1.1" 200 56166
+2026-12-07 18:52:13,266 | INFO | django.server | "POST /i18n/setlang/ HTTP/1.1" 302 0
+2026-12-07 18:52:13,287 | INFO | django.server | "GET / HTTP/1.1" 200 56168
+2026-12-07 18:56:03,664 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-07 18:56:08,491 | INFO | django.server | "GET / HTTP/1.1" 200 60319
+2026-12-07 18:56:08,537 | INFO | django.server | "GET /static/core/images/hero.png HTTP/1.1" 304 0
+2026-12-07 18:56:19,040 | INFO | django.server | "GET /accounts/profile/ HTTP/1.1" 200 52532
+2026-12-07 18:56:26,337 | INFO | django.server | "POST /i18n/setlang/ HTTP/1.1" 302 0
+2026-12-07 18:56:26,353 | INFO | django.server | "GET / HTTP/1.1" 200 60715
+2026-12-07 18:56:32,387 | INFO | django.server | "POST /i18n/setlang/ HTTP/1.1" 302 0
+2026-12-07 18:56:32,402 | INFO | django.server | "GET / HTTP/1.1" 200 60317
+2026-12-07 18:56:36,754 | INFO | django.server | "POST /i18n/setlang/ HTTP/1.1" 302 0
+2026-12-07 18:56:36,770 | INFO | django.server | "GET / HTTP/1.1" 200 56110
+2026-12-07 18:56:45,813 | INFO | django.server | "POST /i18n/setlang/ HTTP/1.1" 302 0
+2026-12-07 18:56:45,828 | INFO | django.server | "GET / HTTP/1.1" 200 60715
+2026-12-07 18:57:03,386 | INFO | django.server | "POST /i18n/setlang/ HTTP/1.1" 302 0
+2026-12-07 18:57:03,406 | INFO | django.server | "GET / HTTP/1.1" 200 60319
+2026-12-07 18:57:10,121 | INFO | django.server | "POST /i18n/setlang/ HTTP/1.1" 302 0
+2026-12-07 18:57:10,136 | INFO | django.server | "GET / HTTP/1.1" 200 56108

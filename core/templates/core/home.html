@@ -1,10 +1,243 @@
 {% extends "base.html" %}
+{% load static i18n %}
 
-{% block title %}
-YAK-HOTEL
-{% endblock title %}
+{% block title %}{% translate "YAK Hotel | A Stay Worth Remembering" %}{% endblock title %}
 
 {% block content %}
-This is home page's content
+<main class="bg-[#faf9f6] text-[#252923]">
 
+    <!-- Hero -->
+    <section class="relative min-h-[680px] flex items-center overflow-hidden">
+        <div class="absolute inset-0">
+            <img
+                src="{% static 'core/images/hero.png' %}"
+                alt="{% translate 'A calm, beautifully designed hotel room' %}"
+                class="w-full h-full object-cover"
+            >
+            <div class="absolute inset-0 bg-black/45"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-black/65 via-black/30 to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto w-full px-6 lg:px-8 py-28">
+            <div class="max-w-2xl">
+                <p class="text-xs sm:text-sm uppercase tracking-[0.35em] text-[#e6cda0] mb-6">
+                    {% translate "Welcome to YAK Hotel" %}
+                </p>
+                <h1 class="text-5xl sm:text-6xl lg:text-7xl font-light leading-[1.08] tracking-tight text-white">
+                    {% blocktranslate trimmed %}
+                    Rest well.<br>
+                    <span class="font-semibold">Feel at home.</span>
+                    {% endblocktranslate %}
+                </h1>
+                <p class="mt-7 max-w-lg text-base sm:text-lg leading-8 text-white/80">
+                    {% translate "Thoughtful comfort, warm hospitality, and a peaceful place to make every stay feel special." %}
+                </p>
+                <div class="mt-10 flex flex-wrap items-center gap-4">
+                    <a href="#rooms"
+                       class="inline-flex items-center justify-center bg-[#c5a875] px-8 py-4 text-sm font-semibold tracking-wide text-[#20231f] hover:bg-[#d5bd92] transition">
+                        {% translate "Explore our rooms" %}
+                    </a>
+                    <a href="#about"
+                       class="inline-flex items-center gap-3 px-2 py-4 text-sm font-medium text-white hover:text-[#e6cda0] transition">
+                        {% translate "Discover YAK Hotel" %}
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 right-8 hidden md:block text-[10px] tracking-[0.3em] uppercase text-white/70 [writing-mode:vertical-rl]">
+            {% translate "Comfort • Calm • Hospitality" %}
+        </div>
+    </section>
+
+    <!-- Intro strip -->
+    <section class="border-b border-[#e9e5dc] bg-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 py-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+            <div>
+                <p class="text-xs uppercase tracking-[0.22em] text-[#9b835c]">{% translate "A place to unwind" %}</p>
+                <p class="mt-2 text-sm text-[#55594f]">{% translate "A peaceful atmosphere, away from the everyday." %}</p>
+            </div>
+            <div class="sm:border-x border-[#e9e5dc]">
+                <p class="text-xs uppercase tracking-[0.22em] text-[#9b835c]">{% translate "Thoughtful comfort" %}</p>
+                <p class="mt-2 text-sm text-[#55594f]">{% translate "Simple details that make a stay feel special." %}</p>
+            </div>
+            <div>
+                <p class="text-xs uppercase tracking-[0.22em] text-[#9b835c]">{% translate "Warm hospitality" %}</p>
+                <p class="mt-2 text-sm text-[#55594f]">{% translate "A welcoming experience from arrival to departure." %}</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms -->
+    <section id="rooms" class="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-32">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+            <div>
+                <p class="text-xs uppercase tracking-[0.3em] text-[#9b835c]">{% translate "Stay your way" %}</p>
+                <h2 class="mt-4 text-4xl sm:text-5xl font-light tracking-tight">
+                    {% blocktranslate trimmed %}Rooms made for <span class="font-semibold">rest.</span>{% endblocktranslate %}
+                </h2>
+            </div>
+            <p class="max-w-md text-sm leading-7 text-[#77796f]">
+                {% translate "Find a space that suits your journey, whether you're here for a quiet escape or a few days away." %}
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            <article class="group bg-white">
+                <div class="overflow-hidden aspect-[4/3]">
+                    <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1000&q=80"
+                         alt="{% translate 'Comfortable standard hotel room' %}"
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                </div>
+                <div class="p-6 border border-t-0 border-[#eeeae2]">
+                    <p class="text-[10px] uppercase tracking-[0.25em] text-[#9b835c]">{% translate "Simple comfort" %}</p>
+                    <h3 class="mt-2 text-2xl font-medium">{% translate "Standard Room" %}</h3>
+                    <p class="mt-3 text-sm leading-6 text-[#77796f]">{% translate "A welcoming space with the essentials for a comfortable stay." %}</p>
+                    <a href="{% url 'cart-page' %}" class="mt-6 inline-flex items-center gap-3 text-sm font-semibold hover:text-[#9b835c] transition">
+                        {% translate "View availability" %} <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </article>
+
+            <article class="group bg-white">
+                <div class="overflow-hidden aspect-[4/3]">
+                    <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1000&q=80"
+                         alt="{% translate 'Spacious and elegant hotel room' %}"
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                </div>
+                <div class="p-6 border border-t-0 border-[#eeeae2]">
+                    <p class="text-[10px] uppercase tracking-[0.25em] text-[#9b835c]">{% translate "A little more room" %}</p>
+                    <h3 class="mt-2 text-2xl font-medium">{% translate "Deluxe Room" %}</h3>
+                    <p class="mt-3 text-sm leading-6 text-[#77796f]">{% translate "Extra space and a relaxed setting for a more leisurely visit." %}</p>
+                    <a href="{% url 'cart-page' %}" class="mt-6 inline-flex items-center gap-3 text-sm font-semibold hover:text-[#9b835c] transition">
+                        {% translate "View availability" %} <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </article>
+
+            <article class="group bg-white">
+                <div class="overflow-hidden aspect-[4/3]">
+                    <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=80"
+                         alt="{% translate 'Refined hotel suite interior' %}"
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                </div>
+                <div class="p-6 border border-t-0 border-[#eeeae2]">
+                    <p class="text-[10px] uppercase tracking-[0.25em] text-[#9b835c]">{% translate "Room to settle in" %}</p>
+                    <h3 class="mt-2 text-2xl font-medium">{% translate "Family Suite" %}</h3>
+                    <p class="mt-3 text-sm leading-6 text-[#77796f]">{% translate "A comfortable choice for spending quality time together." %}</p>
+                    <a href="{% url 'cart-page' %}" class="mt-6 inline-flex items-center gap-3 text-sm font-semibold hover:text-[#9b835c] transition">
+                        {% translate "View availability" %} <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </article>
+        </div>
+        <p class="mt-5 text-xs text-[#99998f]">{% translate "Room names and descriptions are sample content. Connect these cards to your room data when ready." %}</p>
+    </section>
+
+    <!-- Image / About -->
+    <section id="about" class="bg-[#eeece5]">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2">
+            <div class="min-h-[420px] lg:min-h-[620px]">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85"
+                     alt="{% translate 'Warm and inviting hotel interior' %}"
+                     class="w-full h-full object-cover">
+            </div>
+            <div class="flex items-center px-6 sm:px-12 lg:px-16 py-16 lg:py-24">
+                <div class="max-w-xl">
+                    <p class="text-xs uppercase tracking-[0.3em] text-[#9b835c]">{% translate "The YAK experience" %}</p>
+                    <h2 class="mt-5 text-4xl sm:text-5xl font-light leading-tight">
+                        {% blocktranslate trimmed %}
+                        More than a room.<br><span class="font-semibold">A sense of belonging.</span>
+                        {% endblocktranslate %}
+                    </h2>
+                    <p class="mt-7 text-sm leading-8 text-[#686b61]">
+                        {% translate "At YAK Hotel, we believe a good stay is built on the little things: a comfortable place to rest, a warm welcome, and the freedom to feel at ease." %}
+                    </p>
+                    <p class="mt-4 text-sm leading-8 text-[#686b61]">
+                        {% translate "Whether your visit is for work, travel, or time with loved ones, we're here to make it a pleasant one." %}
+                    </p>
+                    <a href="#contact" class="mt-8 inline-flex items-center gap-3 border-b border-[#9b835c] pb-2 text-sm font-semibold hover:text-[#9b835c] transition">
+                        {% translate "Get in touch" %} <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities -->
+    <section class="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-28">
+        <div class="text-center max-w-2xl mx-auto">
+            <p class="text-xs uppercase tracking-[0.3em] text-[#9b835c]">{% translate "The essentials" %}</p>
+            <h2 class="mt-4 text-4xl sm:text-5xl font-light">
+                {% blocktranslate trimmed %}Everything in its <span class="font-semibold">place.</span>{% endblocktranslate %}
+            </h2>
+            <p class="mt-5 text-sm leading-7 text-[#77796f]">{% translate "The comforts that help make your time away feel effortless." %}</p>
+        </div>
+
+        <div class="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-y-12 gap-x-6">
+            <div class="text-center">
+                <div class="mx-auto w-14 h-14 rounded-full border border-[#d9cfbd] flex items-center justify-center text-[#9b835c] text-2xl">⌁</div>
+                <h3 class="mt-5 text-base font-medium">{% translate "Comfortable rooms" %}</h3>
+                <p class="mt-2 text-xs leading-6 text-[#85867d]">{% translate "A restful space to recharge." %}</p>
+            </div>
+            <div class="text-center">
+                <div class="mx-auto w-14 h-14 rounded-full border border-[#d9cfbd] flex items-center justify-center text-[#9b835c] text-2xl">⌘</div>
+                <h3 class="mt-5 text-base font-medium">{% translate "Free Wi-Fi" %}</h3>
+                <p class="mt-2 text-xs leading-6 text-[#85867d]">{% translate "Stay connected during your visit." %}</p>
+            </div>
+            <div class="text-center">
+                <div class="mx-auto w-14 h-14 rounded-full border border-[#d9cfbd] flex items-center justify-center text-[#9b835c] text-2xl">♧</div>
+                <h3 class="mt-5 text-base font-medium">{% translate "Dining" %}</h3>
+                <p class="mt-2 text-xs leading-6 text-[#85867d]">{% translate "A place to enjoy good food." %}</p>
+            </div>
+            <div class="text-center">
+                <div class="mx-auto w-14 h-14 rounded-full border border-[#d9cfbd] flex items-center justify-center text-[#9b835c] text-2xl">◇</div>
+                <h3 class="mt-5 text-base font-medium">{% translate "Friendly service" %}</h3>
+                <p class="mt-2 text-xs leading-6 text-[#85867d]">{% translate "Here to help make your stay easy." %}</p>
+            </div>
+        </div>
+        <p class="mt-10 text-center text-xs text-[#99998f]">{% translate "Please adjust the amenities above to match the facilities your hotel actually offers." %}</p>
+    </section>
+
+    <!-- Call to action -->
+    <section class="relative overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=2000&q=85"
+             alt="{% translate 'Elegant hotel exterior' %}"
+             class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-[#20251f]/75"></div>
+        <div class="relative max-w-5xl mx-auto px-6 py-24 sm:py-28 text-center">
+            <p class="text-xs uppercase tracking-[0.3em] text-[#e0c99e]">{% translate "Your stay begins here" %}</p>
+            <h2 class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-light text-white leading-tight">
+                {% blocktranslate trimmed %}
+                Make yourself<br><span class="font-semibold">at home.</span>
+                {% endblocktranslate %}
+            </h2>
+            <p class="mt-6 text-sm sm:text-base text-white/75">{% translate "We look forward to welcoming you to YAK Hotel." %}</p>
+            <a href="{% url 'cart-page' %}" class="mt-9 inline-flex items-center justify-center bg-[#c5a875] px-9 py-4 text-sm font-semibold text-[#20231f] hover:bg-[#d5bd92] transition">
+                {% translate "Plan your stay" %} <span class="ml-4" aria-hidden="true">→</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="max-w-7xl mx-auto px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 border-b border-[#e7e3da] pb-14">
+            <div>
+                <p class="text-xs uppercase tracking-[0.25em] text-[#9b835c]">{% translate "Visit us" %}</p>
+                <h3 class="mt-3 text-xl font-medium">{% translate "YAK Hotel" %}</h3>
+                <p class="mt-2 text-sm text-[#77796f]">{% translate "We'd be happy to welcome you." %}</p>
+            </div>
+            <div>
+                <p class="text-xs uppercase tracking-[0.25em] text-[#9b835c]">{% translate "Call us" %}</p>
+                <a href="tel:+9779800000000" class="mt-3 inline-block text-sm text-[#55594f] hover:text-[#9b835c]">+977 9800000000</a>
+            </div>
+            <div>
+                <p class="text-xs uppercase tracking-[0.25em] text-[#9b835c]">{% translate "Email us" %}</p>
+                <a href="mailto:yak-hotel@gmail.com" class="mt-3 inline-block text-sm text-[#55594f] hover:text-[#9b835c]">yak-hotel@gmail.com</a>
+            </div>
+        </div>
+
+    </section>
+</main>
 {% endblock content %}

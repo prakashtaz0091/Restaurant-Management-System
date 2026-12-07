@@ -3,16 +3,15 @@
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-24 20:55+0545\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-07 18:53+0545\n"
+"PO-Revision-Date: 2026-12-07 18:53+0545\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
+"Language-Team: Hindi <hi@li.org>\n"
+"Language: hi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -53,3 +52,339 @@ msgstr "साइन अप करें"
 #: accounts/templates/accounts/login.html:149
 msgid "YAKHotel. All rights reserved."
 msgstr "YAKHotel। सर्वाधिकार सुरक्षित।"
+
+#: core/templates/core/home.html:4 templates/base.html:8
+msgid "YAK Hotel | A Stay Worth Remembering"
+msgstr "याक होटल | एक यादगार प्रवास"
+
+#: core/templates/core/home.html:14
+msgid "A calm, beautifully designed hotel room"
+msgstr "एक शांत, खूबसूरती से डिज़ाइन किया गया होटल का कमरा"
+
+#: core/templates/core/home.html:24
+msgid "Welcome to YAK Hotel"
+msgstr "याक होटल में आपका स्वागत है"
+
+#: core/templates/core/home.html:27
+msgid "Rest well.<br> <span class=\"font-semibold\">Feel at home.</span>"
+msgstr "आराम से ठहरें।<br> <span class=\"font-semibold\">घर जैसा महसूस करें।</span>"
+
+#: core/templates/core/home.html:33
+msgid ""
+"Thoughtful comfort, warm hospitality, and a peaceful place to make every "
+"stay feel special."
+msgstr ""
+"आरामदायक सुविधाएं, गर्मजोशी भरा आतिथ्य, और एक शांत स्थान जो हर प्रवास को खास "
+"बनाता है।"
+
+#: core/templates/core/home.html:38
+msgid "Explore our rooms"
+msgstr "हमारे कमरे देखें"
+
+#: core/templates/core/home.html:42
+msgid "Discover YAK Hotel"
+msgstr "याक होटल के बारे में जानें"
+
+#: core/templates/core/home.html:50
+msgid "Comfort • Calm • Hospitality"
+msgstr "आराम • शांति • आतिथ्य"
+
+#: core/templates/core/home.html:58
+msgid "A place to unwind"
+msgstr "सुकून पाने की जगह"
+
+#: core/templates/core/home.html:59
+msgid "A peaceful atmosphere, away from the everyday."
+msgstr "रोज़मर्रा की भागदौड़ से दूर, एक शांत वातावरण।"
+
+#: core/templates/core/home.html:62
+msgid "Thoughtful comfort"
+msgstr "विशेष आराम"
+
+#: core/templates/core/home.html:63
+msgid "Simple details that make a stay feel special."
+msgstr "छोटी-छोटी बारीकियां जो आपके प्रवास को खास बनाती हैं।"
+
+#: core/templates/core/home.html:66
+msgid "Warm hospitality"
+msgstr "आत्मीय आतिथ्य"
+
+#: core/templates/core/home.html:67
+msgid "A welcoming experience from arrival to departure."
+msgstr "आगमन से लेकर प्रस्थान तक एक सुखद और स्वागत योग्य अनुभव।"
+
+#: core/templates/core/home.html:76
+msgid "Stay your way"
+msgstr "अपने अंदाज़ में ठहरें"
+
+#: core/templates/core/home.html:78
+msgid "Rooms made for <span class=\"font-semibold\">rest.</span>"
+msgstr "<span class=\"font-semibold\">आराम</span> के लिए बनाए गए कमरे।"
+
+#: core/templates/core/home.html:82
+msgid ""
+"Find a space that suits your journey, whether you're here for a quiet escape "
+"or a few days away."
+msgstr ""
+"अपनी यात्रा के अनुरूप जगह चुनें, चाहे आप सुकून भरे विश्राम के लिए आए हों या कुछ दिनों "
+"की छुट्टी पर।"
+
+#: core/templates/core/home.html:90
+msgid "Comfortable standard hotel room"
+msgstr "आरामदायक स्टैंडर्ड होटल कमरा"
+
+#: core/templates/core/home.html:94
+msgid "Simple comfort"
+msgstr "सरल आराम"
+
+#: core/templates/core/home.html:95
+msgid "Standard Room"
+msgstr "स्टैंडर्ड रूम"
+
+#: core/templates/core/home.html:96
+msgid "A welcoming space with the essentials for a comfortable stay."
+msgstr "आरामदायक प्रवास के लिए सभी आवश्यक सुविधाओं से सुसज्जित एक स्वागत योग्य कमरा।"
+
+#: core/templates/core/home.html:98 core/templates/core/home.html:114
+#: core/templates/core/home.html:130
+msgid "View availability"
+msgstr "उपलब्धता देखें"
+
+#: core/templates/core/home.html:106
+msgid "Spacious and elegant hotel room"
+msgstr "विशाल और आकर्षक होटल का कमरा"
+
+#: core/templates/core/home.html:110
+msgid "A little more room"
+msgstr "थोड़ी अधिक जगह"
+
+#: core/templates/core/home.html:111
+msgid "Deluxe Room"
+msgstr "डीलक्स रूम"
+
+#: core/templates/core/home.html:112
+msgid "Extra space and a relaxed setting for a more leisurely visit."
+msgstr "अधिक आरामदायक प्रवास के लिए अतिरिक्त जगह और शांत माहौल।"
+
+#: core/templates/core/home.html:122
+msgid "Refined hotel suite interior"
+msgstr "परिष्कृत होटल सुइट का आंतरिक भाग"
+
+#: core/templates/core/home.html:126
+msgid "Room to settle in"
+msgstr "इत्मीनान से ठहरने की जगह"
+
+#: core/templates/core/home.html:127
+msgid "Family Suite"
+msgstr "फैमिली सुइट"
+
+#: core/templates/core/home.html:128
+msgid "A comfortable choice for spending quality time together."
+msgstr "परिवार के साथ बेहतरीन समय बिताने के लिए एक आरामदायक विकल्प।"
+
+#: core/templates/core/home.html:135
+msgid ""
+"Room names and descriptions are sample content. Connect these cards to your "
+"room data when ready."
+msgstr ""
+"कमरों के नाम और विवरण नमूना सामग्री हैं। तैयार होने पर इन कार्डों को अपने कमरों के "
+"डेटा से जोड़ें।"
+
+#: core/templates/core/home.html:143
+msgid "Warm and inviting hotel interior"
+msgstr "गर्मजोशी भरा और आकर्षक होटल इंटीरियर"
+
+#: core/templates/core/home.html:148
+msgid "The YAK experience"
+msgstr "याक अनुभव"
+
+#: core/templates/core/home.html:150
+msgid ""
+"More than a room.<br><span class=\"font-semibold\">A sense of belonging.</"
+"span>"
+msgstr ""
+"केवल एक कमरा नहीं।<br><span class=\"font-semibold\">अपनेपन का एहसास।</span>"
+
+#: core/templates/core/home.html:155
+msgid ""
+"At YAK Hotel, we believe a good stay is built on the little things: a "
+"comfortable place to rest, a warm welcome, and the freedom to feel at ease."
+msgstr ""
+"याक होटल में, हमारा मानना है कि एक अच्छा प्रवास छोटी-छोटी बातों से बनता है: आराम करने "
+"के लिए एक सुविधाजनक जगह, गर्मजोशी भरा स्वागत, और सहज महसूस करने की आज़ादी।"
+
+#: core/templates/core/home.html:158
+msgid ""
+"Whether your visit is for work, travel, or time with loved ones, we're here "
+"to make it a pleasant one."
+msgstr ""
+"चाहे आपकी यात्रा काम के सिलसिले में हो, घूमने के लिए हो, या अपनों के साथ समय बिताने "
+"के लिए, हम इसे सुखद बनाने के लिए यहाँ हैं।"
+
+#: core/templates/core/home.html:161 templates/base.html:211
+msgid "Get in touch"
+msgstr "संपर्क करें"
+
+#: core/templates/core/home.html:171
+msgid "The essentials"
+msgstr "मूलभूत सुविधाएं"
+
+#: core/templates/core/home.html:173
+msgid "Everything in its <span class=\"font-semibold\">place.</span>"
+msgstr "हर चीज़ अपनी <span class=\"font-semibold\">जगह पर।</span>"
+
+#: core/templates/core/home.html:175
+msgid "The comforts that help make your time away feel effortless."
+msgstr "वे सुविधाएं जो घर से दूर आपके समय को सहज बनाती हैं।"
+
+#: core/templates/core/home.html:181
+msgid "Comfortable rooms"
+msgstr "आरामदायक कमरे"
+
+#: core/templates/core/home.html:182
+msgid "A restful space to recharge."
+msgstr "तरोताज़ा होने के लिए एक शांत स्थान।"
+
+#: core/templates/core/home.html:186
+msgid "Free Wi-Fi"
+msgstr "मुफ़्त वाई-फ़ाई"
+
+#: core/templates/core/home.html:187
+msgid "Stay connected during your visit."
+msgstr "अपनी यात्रा के दौरान हमेशा जुड़े रहें।"
+
+#: core/templates/core/home.html:191
+msgid "Dining"
+msgstr "भोजन"
+
+#: core/templates/core/home.html:192
+msgid "A place to enjoy good food."
+msgstr "स्वादिष्ट भोजन का आनंद लेने की जगह।"
+
+#: core/templates/core/home.html:196
+msgid "Friendly service"
+msgstr "मैत्रीपूर्ण सेवा"
+
+#: core/templates/core/home.html:197
+msgid "Here to help make your stay easy."
+msgstr "आपके प्रवास को आसान बनाने के लिए सदैव तत्पर।"
+
+#: core/templates/core/home.html:200
+msgid ""
+"Please adjust the amenities above to match the facilities your hotel "
+"actually offers."
+msgstr ""
+"कृपया ऊपर दी गई सुविधाओं को अपने होटल द्वारा वास्तव में प्रदान की जाने वाली सुविधाओं "
+"के अनुसार समायोजित करें।"
+
+#: core/templates/core/home.html:206
+msgid "Elegant hotel exterior"
+msgstr "आकर्षक होटल का बाहरी हिस्सा"
+
+#: core/templates/core/home.html:210
+msgid "Your stay begins here"
+msgstr "आपका प्रवास यहाँ से शुरू होता है"
+
+#: core/templates/core/home.html:212
+msgid "Make yourself<br><span class=\"font-semibold\">at home.</span>"
+msgstr "इसे अपना ही<br><span class=\"font-semibold\">घर समझें।</span>"
+
+#: core/templates/core/home.html:216
+msgid "We look forward to welcoming you to YAK Hotel."
+msgstr "हम याक होटल में आपका स्वागत करने के लिए उत्सुक हैं।"
+
+#: core/templates/core/home.html:218
+msgid "Plan your stay"
+msgstr "अपने प्रवास की योजना बनाएं"
+
+#: core/templates/core/home.html:227
+msgid "Visit us"
+msgstr "हमसे मिलें"
+
+#: core/templates/core/home.html:228
+msgid "YAK Hotel"
+msgstr "याक होटल"
+
+#: core/templates/core/home.html:229
+msgid "We'd be happy to welcome you."
+msgstr "आपका स्वागत करके हमें खुशी होगी।"
+
+#: core/templates/core/home.html:232
+msgid "Call us"
+msgstr "हमें कॉल करें"
+
+#: core/templates/core/home.html:236
+msgid "Email us"
+msgstr "हमें ईमेल करें"
+
+#: templates/base.html:49
+msgid "Close notification"
+msgstr "सूचना बंद करें"
+
+#: templates/base.html:62
+msgid "A warm welcome. A comfortable stay."
+msgstr "गर्मजोशी भरा स्वागत। एक आरामदायक प्रवास।"
+
+#: templates/base.html:73
+msgid "Main navigation"
+msgstr "मुख्य नेविगेशन"
+
+#: templates/base.html:77
+msgid "YAK Hotel home"
+msgstr "याक होटल होम"
+
+#: templates/base.html:86
+msgid "Comfort · Calm · Hospitality"
+msgstr "आराम · शांति · आतिथ्य"
+
+#: templates/base.html:93 templates/base.html:171
+msgid "Home"
+msgstr "होम"
+
+#: templates/base.html:94 templates/base.html:172
+msgid "Our Rooms"
+msgstr "हमारे कमरे"
+
+#: templates/base.html:95 templates/base.html:173
+msgid "About"
+msgstr "हमारे बारे में"
+
+#: templates/base.html:96 templates/base.html:174
+msgid "Contact"
+msgstr "संपर्क"
+
+#: templates/base.html:107
+msgid "Select language"
+msgstr "भाषा चुनें"
+
+#: templates/base.html:119
+msgid "Shopping cart"
+msgstr "शॉपिंग कार्ट"
+
+#: templates/base.html:132
+msgid "My orders"
+msgstr "मेरे ऑर्डर"
+
+#: templates/base.html:142 templates/base.html:178
+msgid "My Account"
+msgstr "मेरा खाता"
+
+#: templates/base.html:147 templates/base.html:180
+msgid "Sign In"
+msgstr "साइन इन करें"
+
+#: templates/base.html:155
+msgid "Toggle navigation menu"
+msgstr "नेविगेशन मेनू खोलें/बंद करें"
+
+#: templates/base.html:175
+msgid "My Orders"
+msgstr "मेरे ऑर्डर"
+
+#: templates/base.html:186
+msgid "Language"
+msgstr "भाषा"
+
+#: templates/base.html:210
+msgid "YAK Hotel. All rights reserved."
+msgstr "याक होटल। सर्वाधिकार सुरक्षित।"
