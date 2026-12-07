@@ -1,43 +1,24 @@
-# services.py
-
+from django.core.mail import send_mail
 from django.conf import settings
-from django.core.mail import EmailMultiAlternatives
-from django.template.loader import render_to_string
 from .utils import EmailVerification
-
-from django.conf import settings
-from django.core.mail import EmailMultiAlternatives
-from django.template.loader import render_to_string
 
 
 def send_verification_email(user, request):
     link = EmailVerification.generate_link(user=user)
 
-    context = {
-        "user": user,
-        "verification_url": link,
-    }
+    subject = "Verify your email address"
 
-    html_content = render_to_string(
-        "emails/verify_email.html",
-        context,
-    )
-
-    text_content = (
+    message = (
         f"Hi {user.username},\n\n"
-        f"Verify your email: {link}"
+        f"Please verify your email address by clicking the link below:\n\n"
+        f"{link}\n\n"
+        f"If you did not request this verification, please ignore this email."
     )
 
-    email = EmailMultiAlternatives(
-        subject="Verify your email address",
-        body=text_content,
+    return send_mail(
+        subject=subject,
+        message=message,
         from_email=settings.DEFAULT_FROM_EMAIL,
-        to=[user.email, "code.ing2468@gmail.com"],
+        recipient_list=[user.email],
+        fail_silently=False,
     )
-    print(user.email, link)
-
-    email.attach_alternative(html_content, "text/html")
-    
-    
-
-    return email.send(fail_silently=False)

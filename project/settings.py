@@ -246,3 +246,4 @@ LOGGING = {
 FRONTEND_URL = config("FRONTEND_URL", default="http://localhost:8000")
 EMAIL_VERIFICATION_EXPIRY_TIME = config("EMAIL_VERIFICATION_EXPIRY_TIME", default=2*60*60) # in seconds, default 2 hours
 SALT = config("SALT", default="email-verification")
+EMAIL_TIMEOUT = 10
