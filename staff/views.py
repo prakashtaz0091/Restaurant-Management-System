@@ -7,6 +7,7 @@ from core.models import MenuItem, Order, OrderItem, Table
 from django.urls import reverse
 from django.utils.http import urlencode
 from .utils import _filters
+from django.conf import settings
 
 
 
@@ -63,4 +64,25 @@ def update_order_status(request, pk):
     params = {k: v for k, v in (("status", status), ("table", table)) if v}
     url = reverse("orders")
     return redirect(f"{url}?{urlencode(params)}" if params else url)
+
+
+
+def table_qrs(request):
+    """Prepare one table-selection URL per table, grouped 3 per printed A4 page."""
+    cards = [
+        {
+            "name": str(table),
+            # Same host the staff member is using. Swap for reverse(...) if you have a named URL.
+            "url": request.build_absolute_uri(f"/hotel-menu/tables/{table.pk}/"),
+        }
+        for table in Table.objects.all()
+    ]
+    pages = [cards[i:i + 3] for i in range(0, len(cards), 3)]
+ 
+    return render(request, "staff/table_qrs.html", {
+        "pages": pages,
+        "count": len(cards),
+        "hotel_name": settings.HOTEL_NAME,
+        "hotel_contact": settings.HOTEL_CONTACT,
+    })
  

@@ -54,7 +54,7 @@
       <tbody>
         {% for row in rows %}
           <tr class="order-row h-20 cursor-pointer hover:bg-gray-50 {% ifchanged row.order_id %}border-t-2 border-gray-300{% else %}border-t border-gray-100{% endifchanged %}"
-              data-url="{% url 'order-status' row.order_id %}"
+              data-url="{% url 'order-status' row.order_id|default:"1" %}"
               data-order="{{ row.order_id }}"
               data-table="{{ row.order.table }}"
               data-status="{{ row.order.status }}">

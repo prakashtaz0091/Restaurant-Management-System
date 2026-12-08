@@ -27,13 +27,13 @@
 
       <!-- Nav links -->
       <nav class="flex-1 px-2 py-4 space-y-1">
-        <a href="/dashboard/" class="flex items-center gap-3 rounded px-3 py-2 text-sm hover:bg-gray-100 {% if request.path == '/dashboard/' %}bg-gray-100 font-medium{% endif %}">
+        <a href="{% url 'dashboard' %}" class="flex items-center gap-3 rounded px-3 py-2 text-sm hover:bg-gray-100 {% if request.path == '/dashboard/' %}bg-gray-100 font-medium{% endif %}">
           <span>🏠</span><span class="sidebar-label">Dashboard</span>
         </a>
-        <a href="/orders/" class="flex items-center gap-3 rounded px-3 py-2 text-sm hover:bg-gray-100 {% if request.path == '/orders/' %}bg-gray-100 font-medium{% endif %}">
+        <a href="{% url 'orders' %}" class="flex items-center gap-3 rounded px-3 py-2 text-sm hover:bg-gray-100 {% if request.path == '/orders/' %}bg-gray-100 font-medium{% endif %}">
           <span>🧾</span><span class="sidebar-label">Orders</span>
         </a>
-        <a href="/menu/" class="flex items-center gap-3 rounded px-3 py-2 text-sm hover:bg-gray-100 {% if request.path == '/menu/' %}bg-gray-100 font-medium{% endif %}">
+        <a href="{% url 'menu' %}" class="flex items-center gap-3 rounded px-3 py-2 text-sm hover:bg-gray-100 {% if request.path == '/menu/' %}bg-gray-100 font-medium{% endif %}">
           <span>🍽️</span><span class="sidebar-label">Menu</span>
         </a>
       </nav>

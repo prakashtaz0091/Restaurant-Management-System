@@ -1125,3 +1125,339 @@ django.template.exceptions.TemplateDoesNotExist: orders.html
 2026-12-07 21:33:21,103 | INFO | django.server | "GET /staff/orders/?status=p&table=3 HTTP/1.1" 200 40829
 2026-12-07 21:33:24,529 | INFO | django.server | "GET /staff/orders/?status=p&table=5 HTTP/1.1" 200 40829
 2026-12-07 21:33:27,320 | INFO | django.server | "GET /staff/orders/?status=p&table=7 HTTP/1.1" 200 47410
+2026-12-08 20:03:33,563 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-08 20:03:44,654 | INFO | django.server | "GET / HTTP/1.1" 200 56122
+2026-12-08 20:03:44,726 | INFO | django.server | "GET /static/debug_toolbar/js/toolbar.js HTTP/1.1" 304 0
+2026-12-08 20:03:44,737 | INFO | django.server | "GET /static/core/images/hero.png HTTP/1.1" 200 4951567
+2026-12-08 20:03:44,782 | INFO | django.server | "GET /static/debug_toolbar/css/toolbar.css HTTP/1.1" 304 0
+2026-12-08 20:03:44,784 | INFO | django.server | "GET /static/debug_toolbar/img/Green.svg HTTP/1.1" 304 0
+2026-12-08 20:03:44,785 | INFO | django.server | "GET /static/debug_toolbar/img/Coloured-Light.svg HTTP/1.1" 304 0
+2026-12-08 20:03:44,949 | INFO | django.server | "GET /static/debug_toolbar/css/print.css HTTP/1.1" 304 0
+2026-12-08 20:03:44,951 | INFO | django.server | "GET /static/debug_toolbar/js/utils.js HTTP/1.1" 304 0
+2026-12-08 20:03:45,042 | WARNING | django.request | Not Found: /favicon.ico
+2026-12-08 20:03:45,042 | WARNING | django.server | "GET /favicon.ico HTTP/1.1" 404 35615
+2026-12-08 20:03:56,550 | INFO | django.server | "GET /accounts/profile/ HTTP/1.1" 200 51852
+2026-12-08 20:06:34,897 | INFO | django.server | "GET /accounts/profile/ HTTP/1.1" 200 51935
+2026-12-08 20:06:35,445 | INFO | django.server | "GET /accounts/profile/ HTTP/1.1" 200 51935
+2026-12-08 20:06:35,622 | INFO | django.server | "GET /accounts/profile/ HTTP/1.1" 200 51935
+2026-12-08 20:06:35,841 | INFO | django.server | "GET /accounts/profile/ HTTP/1.1" 200 51935
+2026-12-08 20:07:59,530 | INFO | django.server | "GET /accounts/profile/ HTTP/1.1" 200 51935
+2026-12-08 20:08:00,014 | INFO | django.server | "GET /accounts/profile/ HTTP/1.1" 200 51935
+2026-12-08 20:08:00,234 | INFO | django.server | "GET /accounts/profile/ HTTP/1.1" 200 51935
+2026-12-08 20:08:00,428 | INFO | django.server | "GET /accounts/profile/ HTTP/1.1" 200 51935
+2026-12-08 20:08:00,572 | INFO | django.server | "GET /accounts/profile/ HTTP/1.1" 200 51935
+2026-12-08 20:08:00,777 | INFO | django.server | "GET /accounts/profile/ HTTP/1.1" 200 51933
+2026-12-08 20:08:01,810 | INFO | django.server | "GET /accounts/profile/ HTTP/1.1" 200 51935
+2026-12-08 20:08:01,836 | INFO | django.server | "GET /static/debug_toolbar/css/toolbar.css HTTP/1.1" 200 34333
+2026-12-08 20:08:01,836 | INFO | django.server | "GET /static/debug_toolbar/js/toolbar.js HTTP/1.1" 200 14955
+2026-12-08 20:08:01,836 | INFO | django.server | "GET /static/debug_toolbar/img/Coloured-Light.svg HTTP/1.1" 200 8697
+2026-12-08 20:08:01,879 | INFO | django.server | "GET /static/debug_toolbar/img/Green.svg HTTP/1.1" 200 1029
+2026-12-08 20:08:02,013 | INFO | django.server | "GET /accounts/profile/ HTTP/1.1" 200 51935
+2026-12-08 20:08:02,031 | INFO | django.server | "GET /static/debug_toolbar/css/toolbar.css HTTP/1.1" 200 34333
+2026-12-08 20:08:02,031 | INFO | django.server | "GET /static/debug_toolbar/img/Coloured-Light.svg HTTP/1.1" 200 8697
+2026-12-08 20:08:02,031 | INFO | django.server | "GET /static/debug_toolbar/js/toolbar.js HTTP/1.1" 200 14955
+2026-12-08 20:08:02,075 | INFO | django.server | "GET /static/debug_toolbar/img/Green.svg HTTP/1.1" 200 1029
+2026-12-08 20:08:02,145 | INFO | django.server | "GET /static/debug_toolbar/css/print.css HTTP/1.1" 200 43
+2026-12-08 20:08:02,145 | INFO | django.server | "GET /static/debug_toolbar/js/utils.js HTTP/1.1" 200 5041
+2026-12-08 20:08:02,154 | INFO | django.server | "GET /accounts/profile/ HTTP/1.1" 200 51935
+2026-12-08 20:08:02,175 | WARNING | django.request | Not Found: /favicon.ico
+2026-12-08 20:08:02,176 | WARNING | django.server | "GET /favicon.ico HTTP/1.1" 404 35615
+2026-12-08 20:08:02,212 | INFO | django.server | "GET /static/debug_toolbar/img/Coloured-Light.svg HTTP/1.1" 200 8697
+2026-12-08 20:08:02,213 | INFO | django.server | "GET /static/debug_toolbar/js/toolbar.js HTTP/1.1" 200 14955
+2026-12-08 20:08:02,212 | INFO | django.server | "GET /static/debug_toolbar/css/toolbar.css HTTP/1.1" 200 34333
+2026-12-08 20:08:02,255 | INFO | django.server | "GET /static/debug_toolbar/img/Green.svg HTTP/1.1" 200 1029
+2026-12-08 20:08:02,329 | INFO | django.server | "GET /static/debug_toolbar/css/print.css HTTP/1.1" 200 43
+2026-12-08 20:08:02,333 | INFO | django.server | "GET /static/debug_toolbar/js/utils.js HTTP/1.1" 200 5041
+2026-12-08 20:08:02,397 | WARNING | django.request | Not Found: /favicon.ico
+2026-12-08 20:08:02,397 | WARNING | django.server | "GET /favicon.ico HTTP/1.1" 404 35615
+2026-12-08 20:08:10,046 | INFO | django.server | "POST /accounts/logout/ HTTP/1.1" 302 0
+2026-12-08 20:08:10,062 | INFO | django.server | "GET /accounts/login/ HTTP/1.1" 200 49817
+2026-12-08 20:08:34,003 | INFO | django.server | "GET / HTTP/1.1" 200 55472
+2026-12-08 20:08:34,081 | INFO | django.server | "GET /static/core/images/hero.png HTTP/1.1" 304 0
+2026-12-08 20:08:34,085 | INFO | django.server | "GET /static/debug_toolbar/img/Green.svg HTTP/1.1" 304 0
+2026-12-08 20:08:34,088 | INFO | django.server | "GET /static/debug_toolbar/img/Coloured-Light.svg HTTP/1.1" 304 0
+2026-12-08 20:08:34,143 | INFO | django.server | "GET /static/debug_toolbar/js/toolbar.js HTTP/1.1" 304 0
+2026-12-08 20:08:34,143 | INFO | django.server | "GET /static/debug_toolbar/css/toolbar.css HTTP/1.1" 304 0
+2026-12-08 20:08:34,145 | INFO | django.server | "GET /static/debug_toolbar/css/print.css HTTP/1.1" 304 0
+2026-12-08 20:08:34,339 | INFO | django.server | "GET /static/debug_toolbar/js/utils.js HTTP/1.1" 304 0
+2026-12-08 20:09:06,049 | INFO | django.server | "GET / HTTP/1.1" 200 55476
+2026-12-08 20:09:06,925 | INFO | django.server | "GET / HTTP/1.1" 200 55476
+2026-12-08 20:09:07,105 | INFO | django.server | "GET / HTTP/1.1" 200 55476
+2026-12-08 20:09:07,949 | INFO | django.server | "GET / HTTP/1.1" 200 55476
+2026-12-08 20:09:08,109 | INFO | django.server | "GET /static/debug_toolbar/img/Green.svg HTTP/1.1" 200 1029
+2026-12-08 20:09:08,109 | INFO | django.server | "GET /static/debug_toolbar/img/Coloured-Light.svg HTTP/1.1" 200 8697
+2026-12-08 20:09:08,136 | INFO | django.server | "GET / HTTP/1.1" 200 55476
+2026-12-08 20:09:08,244 | INFO | django.server | "GET /static/debug_toolbar/img/Green.svg HTTP/1.1" 200 1029
+2026-12-08 20:09:08,244 | INFO | django.server | "GET /static/debug_toolbar/img/Coloured-Light.svg HTTP/1.1" 200 8697
+2026-12-08 20:09:08,265 | INFO | django.server | "GET / HTTP/1.1" 200 55476
+2026-12-08 20:09:08,496 | INFO | django.server | "GET /static/debug_toolbar/img/Green.svg HTTP/1.1" 200 1029
+2026-12-08 20:09:08,497 | INFO | django.server | "GET /static/debug_toolbar/img/Coloured-Light.svg HTTP/1.1" 200 8697
+2026-12-08 20:09:08,504 | INFO | django.server | "GET /static/core/images/hero.png HTTP/1.1" 200 4951567
+2026-12-08 20:09:08,555 | INFO | django.server | "GET /static/debug_toolbar/css/print.css HTTP/1.1" 200 43
+2026-12-08 20:09:08,555 | INFO | django.server | "GET /static/debug_toolbar/js/toolbar.js HTTP/1.1" 200 14955
+2026-12-08 20:09:08,556 | INFO | django.server | "GET /static/debug_toolbar/css/toolbar.css HTTP/1.1" 200 34333
+2026-12-08 20:09:08,566 | INFO | django.server | "GET /static/debug_toolbar/js/utils.js HTTP/1.1" 200 5041
+2026-12-08 20:09:08,981 | WARNING | django.request | Not Found: /favicon.ico
+2026-12-08 20:09:08,981 | WARNING | django.server | "GET /favicon.ico HTTP/1.1" 404 35615
+2026-12-08 20:09:15,550 | INFO | django.server | "GET / HTTP/1.1" 200 55476
+2026-12-08 20:09:15,933 | INFO | django.server | "GET / HTTP/1.1" 200 55476
+2026-12-08 20:09:16,115 | INFO | django.server | "GET / HTTP/1.1" 200 55476
+2026-12-08 20:09:16,574 | INFO | django.server | "GET / HTTP/1.1" 200 55476
+2026-12-08 20:09:16,753 | INFO | django.server | "GET / HTTP/1.1" 200 55476
+2026-12-08 20:09:16,903 | INFO | django.server | "GET / HTTP/1.1" 200 55476
+2026-12-08 20:09:17,076 | INFO | django.server | "GET / HTTP/1.1" 200 55476
+2026-12-08 20:09:26,459 | INFO | django.server | "GET / HTTP/1.1" 200 55487
+2026-12-08 20:09:43,154 | INFO | django.server | "GET / HTTP/1.1" 200 55478
+2026-12-08 20:09:43,580 | INFO | django.server | "GET / HTTP/1.1" 200 55478
+2026-12-08 20:09:43,755 | INFO | django.server | "GET / HTTP/1.1" 200 55478
+2026-12-08 20:09:52,441 | INFO | django.server | "GET / HTTP/1.1" 200 55468
+2026-12-08 20:10:04,789 | INFO | django.server | "GET / HTTP/1.1" 200 55453
+2026-12-08 20:10:25,561 | INFO | django.server | "GET / HTTP/1.1" 200 55458
+2026-12-08 20:10:57,878 | INFO | django.server | "GET / HTTP/1.1" 200 55547
+2026-12-08 20:11:01,438 | INFO | django.server | "GET /staff/dashboard/ HTTP/1.1" 200 34359
+2026-12-08 20:11:11,118 | INFO | django.server | "POST /accounts/logout/ HTTP/1.1" 302 0
+2026-12-08 20:11:11,138 | INFO | django.server | "GET /accounts/login/ HTTP/1.1" 200 49817
+2026-12-08 20:11:17,861 | INFO | django.server | "POST /accounts/login/ HTTP/1.1" 302 0
+2026-12-08 20:11:17,875 | INFO | django.server | "GET /staff/dashboard/ HTTP/1.1" 200 35539
+2026-12-08 20:11:27,234 | INFO | django.server | "GET / HTTP/1.1" 200 55547
+2026-12-08 20:11:28,991 | INFO | django.server | "GET /staff/dashboard/ HTTP/1.1" 200 34359
+2026-12-08 20:15:32,263 | INFO | django.server | "GET /staff/dashboard/ HTTP/1.1" 200 34602
+2026-12-08 20:15:54,064 | INFO | django.server | "GET /staff/dashboard/ HTTP/1.1" 200 34600
+2026-12-08 20:16:03,379 | INFO | django.server | "GET /staff/dashboard/ HTTP/1.1" 200 34602
+2026-12-08 20:28:44,598 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/staff/views.py changed, reloading.
+2026-12-08 20:28:45,580 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-08 20:29:00,275 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/staff/views.py changed, reloading.
+2026-12-08 20:29:01,175 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-08 20:29:17,862 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/project/settings.py changed, reloading.
+2026-12-08 20:29:18,718 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-08 20:29:24,237 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/project/settings.py changed, reloading.
+2026-12-08 20:29:25,195 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-08 20:29:34,751 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/project/settings.py changed, reloading.
+2026-12-08 20:29:35,699 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-08 20:29:49,424 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/staff/views.py changed, reloading.
+2026-12-08 20:29:50,342 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-08 20:30:16,280 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/staff/urls.py changed, reloading.
+2026-12-08 20:30:17,272 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-08 20:31:02,389 | INFO | django.server | "GET /staff/dashboard/ HTTP/1.1" 200 34605
+2026-12-08 20:31:03,782 | ERROR | django.request | Internal Server Error: /staff/table-qrs/
+Traceback (most recent call last):
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/prakash/Desktop/yak-hotel/project/staff/views.py", line 82, in table_qrs
+    return render(request, "table_qrs.html", {
+        "pages": pages,
+    ...<2 lines>...
+        "hotel_contact": settings.HOTEL_CONTACT,
+    })
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: table_qrs.html
+2026-12-08 20:31:03,821 | ERROR | django.server | "GET /staff/table-qrs/ HTTP/1.1" 500 130010
+2026-12-08 20:31:20,994 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/staff/views.py changed, reloading.
+2026-12-08 20:31:22,015 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-08 20:31:27,877 | INFO | django.server | "GET /staff/table-qrs/ HTTP/1.1" 200 34585
+2026-12-08 20:31:30,733 | WARNING | django.request | Not Found: /table-qrs/
+2026-12-08 20:31:30,734 | WARNING | django.server | "GET /table-qrs/ HTTP/1.1" 404 35611
+2026-12-08 20:31:58,920 | INFO | django.server | "GET /staff/table-qrs/ HTTP/1.1" 200 34583
+2026-12-08 20:31:59,299 | INFO | django.server | "GET /staff/table-qrs/ HTTP/1.1" 200 34585
+2026-12-08 20:31:59,528 | INFO | django.server | "GET /staff/table-qrs/ HTTP/1.1" 200 34585
+2026-12-08 20:31:59,748 | INFO | django.server | "GET /staff/table-qrs/ HTTP/1.1" 200 34585
+2026-12-08 20:32:00,488 | WARNING | django.request | Not Found: /table-qrs/
+2026-12-08 20:32:00,489 | WARNING | django.server | "GET /table-qrs/ HTTP/1.1" 404 35609
+2026-12-08 20:32:31,764 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/staff/urls.py changed, reloading.
+2026-12-08 20:32:32,610 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-08 20:32:43,169 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-08 20:32:47,639 | INFO | django.server | "GET /staff/table-qrs/ HTTP/1.1" 200 34585
+2026-12-08 20:32:48,592 | INFO | django.server | "GET /staff/table-qrs/ HTTP/1.1" 200 34585
+2026-12-08 20:33:38,166 | INFO | django.server | "GET /staff/table-qrs/ HTTP/1.1" 200 34585
+2026-12-08 20:34:33,211 | INFO | django.utils.autoreload | /home/prakash/Desktop/yak-hotel/project/project/urls.py changed, reloading.
+2026-12-08 20:34:34,161 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-08 20:35:13,510 | INFO | django.server | "GET /staff/table-qrs/ HTTP/1.1" 200 34585
+2026-12-08 20:35:13,580 | INFO | django.server | "GET /static/debug_toolbar/img/Green.svg HTTP/1.1" 200 1029
+2026-12-08 20:35:13,582 | INFO | django.server | "GET /static/debug_toolbar/img/Coloured-Light.svg HTTP/1.1" 200 8697
+2026-12-08 20:35:13,826 | INFO | django.server | "GET /static/debug_toolbar/js/toolbar.js HTTP/1.1" 200 14955
+2026-12-08 20:35:13,826 | INFO | django.server | "GET /static/debug_toolbar/css/toolbar.css HTTP/1.1" 200 34333
+2026-12-08 20:35:13,827 | INFO | django.server | "GET /static/debug_toolbar/css/print.css HTTP/1.1" 200 43
+2026-12-08 20:35:13,870 | INFO | django.server | "GET /staff/table-qrs/ HTTP/1.1" 200 34585
+2026-12-08 20:35:13,938 | INFO | django.server | "GET /static/debug_toolbar/img/Green.svg HTTP/1.1" 200 1029
+2026-12-08 20:35:13,938 | INFO | django.server | "GET /static/debug_toolbar/img/Coloured-Light.svg HTTP/1.1" 200 8697
+2026-12-08 20:35:14,045 | INFO | django.server | "GET /staff/table-qrs/ HTTP/1.1" 200 34585
+2026-12-08 20:35:14,117 | INFO | django.server | "GET /static/debug_toolbar/img/Green.svg HTTP/1.1" 200 1029
+2026-12-08 20:35:14,117 | INFO | django.server | "GET /static/debug_toolbar/img/Coloured-Light.svg HTTP/1.1" 200 8697
+2026-12-08 20:35:14,211 | INFO | django.server | "GET /staff/table-qrs/ HTTP/1.1" 200 34583
+2026-12-08 20:35:14,287 | INFO | django.server | "GET /static/debug_toolbar/img/Green.svg HTTP/1.1" 200 1029
+2026-12-08 20:35:14,289 | INFO | django.server | "GET /static/debug_toolbar/img/Coloured-Light.svg HTTP/1.1" 200 8697
+2026-12-08 20:35:14,564 | INFO | django.server | "GET /static/debug_toolbar/css/toolbar.css HTTP/1.1" 200 34333
+2026-12-08 20:35:14,566 | INFO | django.server | "GET /static/debug_toolbar/js/toolbar.js HTTP/1.1" 200 14955
+2026-12-08 20:35:14,566 | INFO | django.server | "GET /static/debug_toolbar/css/print.css HTTP/1.1" 200 43
+2026-12-08 20:35:14,573 | INFO | django.server | "GET /static/debug_toolbar/js/utils.js HTTP/1.1" 200 5041
+2026-12-08 20:35:14,631 | WARNING | django.request | Not Found: /favicon.ico
+2026-12-08 20:35:14,631 | WARNING | django.server | "GET /favicon.ico HTTP/1.1" 404 35615
+2026-12-08 20:35:21,301 | WARNING | django.request | Not Found: /orders/
+2026-12-08 20:35:21,301 | WARNING | django.server | "GET /orders/ HTTP/1.1" 404 35599
+2026-12-08 20:35:24,431 | WARNING | django.request | Not Found: /menu/
+2026-12-08 20:35:24,431 | WARNING | django.server | "GET /menu/ HTTP/1.1" 404 35591
+2026-12-08 20:37:19,532 | INFO | django.server | "GET /staff/table-qrs/ HTTP/1.1" 200 45175
+2026-12-08 20:37:19,961 | INFO | django.server | "GET /staff/table-qrs/ HTTP/1.1" 200 45175
+2026-12-08 20:37:20,425 | INFO | django.server | "GET /staff/table-qrs/ HTTP/1.1" 200 45175
+2026-12-08 20:37:20,500 | INFO | django.server | "GET /staff/table-qrs/ HTTP/1.1" 200 45175
+2026-12-08 20:37:20,826 | INFO | django.server | "GET /staff/table-qrs/ HTTP/1.1" 200 45175
+2026-12-08 20:37:20,963 | INFO | django.server | "GET /staff/table-qrs/ HTTP/1.1" 200 45175
+2026-12-08 20:37:25,851 | WARNING | django.request | Not Found: /menu/
+2026-12-08 20:37:25,851 | WARNING | django.server | "GET /menu/ HTTP/1.1" 404 35591
+2026-12-08 20:37:28,618 | WARNING | django.request | Not Found: /orders/
+2026-12-08 20:37:28,619 | WARNING | django.server | "GET /orders/ HTTP/1.1" 404 35599
+2026-12-08 20:37:30,707 | WARNING | django.request | Not Found: /dashboard/
+2026-12-08 20:37:30,707 | WARNING | django.server | "GET /dashboard/ HTTP/1.1" 404 35611
+2026-12-08 20:37:35,809 | WARNING | django.request | Not Found: /dashboard/
+2026-12-08 20:37:35,810 | WARNING | django.server | "GET /dashboard/ HTTP/1.1" 404 35611
+2026-12-08 20:38:33,665 | INFO | django.server | "GET /staff/table-qrs/ HTTP/1.1" 200 45181
+2026-12-08 20:38:35,198 | INFO | django.server | "GET /staff/dashboard/ HTTP/1.1" 200 34611
+2026-12-08 20:38:38,361 | INFO | django.server | "GET /staff/table-qrs/ HTTP/1.1" 200 45181
+2026-12-08 20:40:04,179 | INFO | django.server | "GET /staff/table-qrs/ HTTP/1.1" 200 45193
+2026-12-08 20:40:05,346 | INFO | django.server | "GET /staff/menu/ HTTP/1.1" 200 43805
+2026-12-08 20:40:05,410 | INFO | django.server | "GET /media/menu-items/photo-1796656279716.jpg HTTP/1.1" 304 0
+2026-12-08 20:40:05,412 | INFO | django.server | "GET /media/menu-items/veg_momo.webp HTTP/1.1" 304 0
+2026-12-08 20:40:06,224 | ERROR | django.request | Internal Server Error: /staff/orders/
+Traceback (most recent call last):
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/prakash/Desktop/yak-hotel/project/staff/views.py", line 45, in orders
+    return render(request, "staff/orders.html", {
+        "rows": rows.order_by("-order__created_at", "order_id", "id"),
+    ...<4 lines>...
+        "tables": Table.objects.all(),
+    })
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 174, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 160, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 66, in render
+    result = block.nodelist.render(context)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/defaulttags.py", line 249, in render
+    nodelist.append(node.render_annotated(context))
+                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/defaulttags.py", line 511, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/urls/base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/urls/resolvers.py", line 842, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'order-status' with arguments '(None,)' not found. 1 pattern(s) tried: ['staff/orders/(?P<pk>[0-9]+)/status/\\Z']
+2026-12-08 20:40:06,289 | ERROR | django.server | "GET /staff/orders/ HTTP/1.1" 500 240621
+2026-12-08 20:40:09,868 | ERROR | django.request | Internal Server Error: /staff/orders/
+Traceback (most recent call last):
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/core/handlers/base.py", line 198, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/home/prakash/Desktop/yak-hotel/project/staff/views.py", line 45, in orders
+    return render(request, "staff/orders.html", {
+        "rows": rows.order_by("-order__created_at", "order_id", "id"),
+    ...<4 lines>...
+        "tables": Table.objects.all(),
+    })
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 174, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 160, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/test/utils.py", line 114, in instrumented_test_render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/loader_tags.py", line 66, in render
+    result = block.nodelist.render(context)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1091, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/defaulttags.py", line 249, in render
+    nodelist.append(node.render_annotated(context))
+                    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/base.py", line 1052, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/template/defaulttags.py", line 511, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/urls/base.py", line 98, in reverse
+    resolved_url = resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "/home/prakash/Desktop/yak-hotel/.venv/lib/python3.14/site-packages/django/urls/resolvers.py", line 842, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'order-status' with arguments '(None,)' not found. 1 pattern(s) tried: ['staff/orders/(?P<pk>[0-9]+)/status/\\Z']
+2026-12-08 20:40:09,933 | ERROR | django.server | "GET /staff/orders/ HTTP/1.1" 500 240621
+2026-12-08 20:41:03,402 | INFO | django.server | "GET /staff/orders/ HTTP/1.1" 200 93907
+2026-12-08 20:41:06,695 | INFO | django.server | "GET /staff/orders/ HTTP/1.1" 200 93907
+2026-12-08 20:41:07,510 | INFO | django.server | "GET /staff/menu/ HTTP/1.1" 200 43805
+2026-12-08 20:41:08,803 | INFO | django.server | "GET /staff/dashboard/ HTTP/1.1" 200 34621
+2026-12-08 20:41:10,028 | INFO | django.server | "GET /staff/table-qrs/ HTTP/1.1" 200 45193
