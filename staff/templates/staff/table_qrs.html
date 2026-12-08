@@ -3,15 +3,14 @@
 {% block title %}Table QRs{% endblock %}
 
 {% block content %}
+  <!-- Screen preview styles (printing uses its own isolated styles, see script below) -->
   <style>
-    @page { size: A4 landscape; margin: 10mm; }
-
-    /* One sheet = A4 landscape minus 10mm margins (277mm x 190mm), 3 cards across */
     .qr-page {
       width: 277mm;
       height: 190mm;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
+      align-items: center;          /* cards hug their content, centred on the sheet */
       gap: 6mm;
       margin-bottom: 1.5rem;
     }
@@ -19,30 +18,26 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      padding: 10mm 6mm;
-      border: 1px dashed #9ca3af;   /* cut guide */
+      gap: 6mm;                     /* space between name, QR and hotel details */
+      padding: 8mm 6mm;
+      border: 1px dashed #9ca3af;
       background: #fff;
       text-align: center;
     }
-    .qr-code { width: 68mm; height: 68mm; }
-    .qr-code img, .qr-code canvas { width: 100%; height: 100%; display: block; }
-
-    @media print {
-      .qr-page { margin: 0; break-after: page; page-break-after: always; }
-      .qr-page:last-child { break-after: auto; page-break-after: auto; }
-      .qr-card { border-color: #d1d5db; }
-    }
+    .qr-code { width: 72mm; height: 72mm; }
+    .qr-code img { width: 100%; height: 100%; display: block; }
+    .qr-name { font-size: 24px; font-weight: 600; }
+    .qr-hotel { font-size: 18px; font-weight: 600; }
+    .qr-contact { font-size: 16px; color: #4b5563; margin-top: 1mm; }
   </style>
 
-  <!-- Header (hidden when printing) -->
-  <div class="flex flex-wrap items-center justify-between gap-3 print:hidden">
+  <div class="flex flex-wrap items-center justify-between gap-3">
     <div>
       <h1 class="text-2xl font-semibold">Table QRs</h1>
       <p class="mt-1 text-sm text-gray-500">{{ count }} table{{ count|pluralize }}, 3 cards per A4 landscape page.</p>
     </div>
     {% if count %}
-      <button type="button" onclick="window.print()"
+      <button type="button" id="print-btn"
               class="rounded bg-gray-900 px-5 py-2 text-sm text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-900 focus:ring-offset-2">
         Print all QR cards
       </button>
@@ -50,37 +45,80 @@
   </div>
 
   {% if pages %}
-    <div class="mt-6 overflow-x-auto print:mt-0 print:overflow-visible">
-      {% for page in pages %}
-        <section class="qr-page" aria-label="Page {{ forloop.counter }}">
-          {% for card in page %}
-            <article class="qr-card">
-              <h2 class="text-2xl font-semibold">{{ card.name }}</h2>
-
-              <div class="qr-code" role="img" aria-label="QR code for {{ card.name }}" data-url="{{ card.url }}"></div>
-
-              <div>
-                <p class="text-lg font-semibold">{{ hotel_name }}</p>
-                <p class="text-base text-gray-600">{{ hotel_contact }}</p>
-              </div>
-            </article>
-          {% endfor %}
-        </section>
-      {% endfor %}
+    <div class="mt-6 overflow-x-auto">
+      <div id="qr-sheets">
+        {% for page in pages %}
+          <section class="qr-page" aria-label="Page {{ forloop.counter }}">
+            {% for card in page %}
+              <article class="qr-card">
+                <h2 class="qr-name">{{ card.name }}</h2>
+                <div class="qr-code" role="img" aria-label="QR code for {{ card.name }}" data-url="{{ card.url }}"></div>
+                <div>
+                  <p class="qr-hotel">{{ hotel_name }}</p>
+                  <p class="qr-contact">{{ hotel_contact }}</p>
+                </div>
+              </article>
+            {% endfor %}
+          </section>
+        {% endfor %}
+      </div>
     </div>
   {% else %}
-    <p class="mt-8 text-gray-500 print:hidden">No tables found.</p>
+    <p class="mt-8 text-gray-500">No tables found.</p>
   {% endif %}
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script>
     document.querySelectorAll('.qr-code').forEach(el => {
-      new QRCode(el, {
-        text: el.dataset.url,
-        width: 512,
-        height: 512,
-        correctLevel: QRCode.CorrectLevel.M
-      });
+      new QRCode(el, { text: el.dataset.url, width: 512, height: 512, correctLevel: QRCode.CorrectLevel.M });
     });
+
+    // Print ONLY the QR sheets: they are copied into a hidden iframe and that is printed,
+    // so the sidebar, header and the rest of the page never reach the printer.
+    const PRINT_CSS = `
+      @page { size: A4 landscape; margin: 0; }   /* margin 0 also removes browser header/footer text */
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #111; }
+      .qr-page {
+        width: 297mm; height: 210mm; padding: 10mm;
+        display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; gap: 6mm;
+        break-after: page; page-break-after: always;
+      }
+      .qr-page:last-child { break-after: auto; page-break-after: auto; }
+      .qr-card {
+        display: flex; flex-direction: column; align-items: center; gap: 6mm;
+        padding: 8mm 6mm; border: 1px dashed #9ca3af; text-align: center;
+      }
+      .qr-code { width: 72mm; height: 72mm; }
+      .qr-code img { width: 100%; height: 100%; display: block; }
+      .qr-code canvas { display: none; }
+      h2, p { margin: 0; }
+      .qr-name { font-size: 24px; font-weight: 600; }
+      .qr-hotel { font-size: 18px; font-weight: 600; }
+      .qr-contact { font-size: 16px; color: #4b5563; margin-top: 1mm; }
+    `;
+
+    const printBtn = document.getElementById('print-btn');
+    if (printBtn) {
+      printBtn.addEventListener('click', () => {
+        const iframe = document.createElement('iframe');
+        iframe.setAttribute('aria-hidden', 'true');
+        iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
+        document.body.appendChild(iframe);
+
+        const doc = iframe.contentDocument;
+        doc.open();
+        doc.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Table QRs</title><style>'
+          + PRINT_CSS + '</style></head><body>'
+          + document.getElementById('qr-sheets').innerHTML + '</body></html>');
+        doc.close();
+
+        const win = iframe.contentWindow;
+        win.onafterprint = () => iframe.remove();
+        // short wait so the QR images are decoded before the print dialog opens
+        setTimeout(() => { win.focus(); win.print(); }, 300);
+      });
+    }
   </script>
 {% endblock %}

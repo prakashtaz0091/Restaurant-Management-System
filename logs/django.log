@@ -1461,3 +1461,26 @@ django.urls.exceptions.NoReverseMatch: Reverse for 'order-status' with arguments
 2026-12-08 20:41:07,510 | INFO | django.server | "GET /staff/menu/ HTTP/1.1" 200 43805
 2026-12-08 20:41:08,803 | INFO | django.server | "GET /staff/dashboard/ HTTP/1.1" 200 34621
 2026-12-08 20:41:10,028 | INFO | django.server | "GET /staff/table-qrs/ HTTP/1.1" 200 45193
+2026-12-08 20:42:13,140 | INFO | django.utils.autoreload | Watching for file changes with StatReloader
+2026-12-08 20:45:59,776 | INFO | django.server | "GET /staff/table-qrs/ HTTP/1.1" 200 46773
+2026-12-08 20:45:59,802 | INFO | django.server | "GET /static/debug_toolbar/img/Green.svg HTTP/1.1" 200 1029
+2026-12-08 20:45:59,802 | INFO | django.server | "GET /static/debug_toolbar/img/Coloured-Light.svg HTTP/1.1" 200 8697
+2026-12-08 20:45:59,825 | INFO | django.server | "GET /staff/table-qrs/ HTTP/1.1" 200 46771
+2026-12-08 20:45:59,899 | INFO | django.server | "GET /static/debug_toolbar/img/Green.svg HTTP/1.1" 200 1029
+2026-12-08 20:45:59,899 | INFO | django.server | "GET /static/debug_toolbar/img/Coloured-Light.svg HTTP/1.1" 200 8697
+2026-12-08 20:46:00,260 | INFO | django.server | "GET /staff/table-qrs/ HTTP/1.1" 200 46771
+2026-12-08 20:46:00,331 | INFO | django.server | "GET /static/debug_toolbar/img/Coloured-Light.svg HTTP/1.1" 200 8697
+2026-12-08 20:46:00,332 | INFO | django.server | "GET /static/debug_toolbar/img/Green.svg HTTP/1.1" 200 1029
+2026-12-08 20:46:00,433 | INFO | django.server | "GET /staff/table-qrs/ HTTP/1.1" 200 46771
+2026-12-08 20:46:00,512 | INFO | django.server | "GET /static/debug_toolbar/img/Green.svg HTTP/1.1" 200 1029
+2026-12-08 20:46:00,512 | INFO | django.server | "GET /static/debug_toolbar/img/Coloured-Light.svg HTTP/1.1" 200 8697
+2026-12-08 20:46:00,615 | INFO | django.server | "GET /staff/table-qrs/ HTTP/1.1" 200 46771
+2026-12-08 20:46:00,698 | INFO | django.server | "GET /static/debug_toolbar/img/Green.svg HTTP/1.1" 200 1029
+2026-12-08 20:46:00,698 | INFO | django.server | "GET /static/debug_toolbar/img/Coloured-Light.svg HTTP/1.1" 200 8697
+2026-12-08 20:46:01,093 | INFO | django.server | "GET /static/debug_toolbar/js/toolbar.js HTTP/1.1" 200 14955
+2026-12-08 20:46:01,093 | INFO | django.server | "GET /static/debug_toolbar/css/toolbar.css HTTP/1.1" 200 34333
+2026-12-08 20:46:01,095 | INFO | django.server | "GET /static/debug_toolbar/css/print.css HTTP/1.1" 200 43
+2026-12-08 20:46:01,161 | WARNING | django.request | Not Found: /favicon.ico
+2026-12-08 20:46:01,162 | WARNING | django.server | "GET /favicon.ico HTTP/1.1" 404 35615
+2026-12-08 20:46:01,253 | INFO | django.server | "GET /static/debug_toolbar/js/utils.js HTTP/1.1" 200 5041
+2026-12-08 20:50:09,294 | INFO | django.server | "GET /staff/table-qrs/ HTTP/1.1" 200 46935
