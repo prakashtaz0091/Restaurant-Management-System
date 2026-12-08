@@ -6,11 +6,14 @@
   <h1 class="text-2xl font-semibold">Kitchen dashboard</h1>
   <p class="mt-1 text-sm text-gray-500">What would you like to do?</p>
  
-  <div class="mt-6 grid gap-4 sm:grid-cols-3 max-w-4xl">
+  <div class="my-6 grid gap-4 sm:grid-cols-3 max-w-4xl">
+    
+    {% if request.user.is_superuser %}
     <a href="{% url 'table-qrs' %}" class="rounded border border-gray-200 bg-white p-5 hover:border-gray-400">
       <div class="font-medium">Table QRs</div>
       <div class="mt-1 text-sm text-gray-500">Generate and print Table QRs</div>
     </a>
+    {% endif %}
     <a href="{% url 'orders' %}" class="rounded border border-gray-200 bg-white p-5 hover:border-gray-400">
       <div class="font-medium">View orders</div>
       <div class="mt-1 text-sm text-gray-500">See incoming and in-progress orders.</div>
@@ -21,4 +24,9 @@
       <div class="mt-1 text-sm text-gray-500">Create a new dish for the menu.</div>
     </a>
   </div>
+
+  {% if request.user.is_superuser %}
+  {% include "staff/partials/metrics.html" %}
+  {% endif %}
+
 {% endblock %}

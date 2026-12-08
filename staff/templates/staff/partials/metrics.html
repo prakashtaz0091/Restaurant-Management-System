@@ -1,0 +1,128 @@
+{# Admin metrics. Needs `metrics` in context: from .metrics import get_dashboard_metrics #}
+{% with m=metrics %}
+<div class="space-y-8">
+
+  <!-- Today -->
+  <section aria-labelledby="m-today">
+    <h2 id="m-today" class="text-sm font-medium uppercase tracking-wide text-gray-500">Today</h2>
+    <dl class="mt-3 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div class="rounded border border-gray-200 bg-white p-5">
+        <dt class="text-sm text-gray-500">Orders</dt>
+        <dd class="mt-1 text-3xl font-semibold">{{ m.orders_today }}</dd>
+      </div>
+      <div class="rounded border border-gray-200 bg-white p-5">
+        <dt class="text-sm text-gray-500">Sales</dt>
+        <dd class="mt-1 text-3xl font-semibold">{{ m.sales_today|floatformat:2 }}</dd>
+      </div>
+      <div class="rounded border border-gray-200 bg-white p-5">
+        <dt class="text-sm text-gray-500">Average order</dt>
+        <dd class="mt-1 text-3xl font-semibold">{{ m.avg_order_today|floatformat:2 }}</dd>
+      </div>
+      <div class="rounded border border-gray-200 bg-white p-5">
+        <dt class="text-sm text-gray-500">Payments collected</dt>
+        <dd class="mt-1 text-3xl font-semibold">{{ m.collected_today|floatformat:2 }}</dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- Right now -->
+  <section aria-labelledby="m-now">
+    <h2 id="m-now" class="text-sm font-medium uppercase tracking-wide text-gray-500">Right now</h2>
+    <dl class="mt-3 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div class="rounded border border-gray-200 bg-white p-5">
+        <dt class="text-sm text-gray-500">Preparing</dt>
+        <dd class="mt-1 text-3xl font-semibold">{{ m.preparing }}</dd>
+      </div>
+      <div class="rounded border border-gray-200 bg-white p-5">
+        <dt class="text-sm text-gray-500">Ready to serve</dt>
+        <dd class="mt-1 text-3xl font-semibold">{{ m.ready }}</dd>
+      </div>
+      <div class="rounded border border-gray-200 bg-white p-5">
+        <dt class="text-sm text-gray-500">Tables in use</dt>
+        <dd class="mt-1 text-3xl font-semibold">{{ m.tables_in_use }}<span class="text-lg font-normal text-gray-500"> / {{ m.tables_total }}</span></dd>
+      </div>
+      <div class="rounded border border-gray-200 bg-white p-5">
+        <dt class="text-sm text-gray-500">Pending payments</dt>
+        <dd class="mt-1 text-3xl font-semibold">{{ m.pending_payments }}</dd>
+        <dd class="mt-1 text-sm text-gray-500">{{ m.pending_payments_amount|floatformat:2 }} unpaid</dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- Last 7 days -->
+  <section aria-labelledby="m-week">
+    <h2 id="m-week" class="text-sm font-medium uppercase tracking-wide text-gray-500">Last 7 days</h2>
+    <div class="mt-3 grid gap-4 lg:grid-cols-2">
+
+      <div class="rounded border border-gray-200 bg-white p-5">
+        <div class="flex items-baseline justify-between">
+          <h3 class="font-medium">Sales</h3>
+          <span class="text-sm text-gray-500">Total {{ m.week_sales|floatformat:2 }}</span>
+        </div>
+        <ul class="mt-4 space-y-2">
+          {% for d in m.days %}
+            <li class="flex items-center gap-3 text-sm">
+              <span class="w-16 shrink-0 text-gray-600">{{ d.date|date:"D d" }}</span>
+              <span class="h-3 flex-1 rounded bg-gray-100" aria-hidden="true">
+                <span class="block h-3 rounded bg-gray-800" style="width: {{ d.pct }}%"></span>
+              </span>
+              <span class="w-24 shrink-0 text-right font-medium">{{ d.sales|floatformat:2 }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="rounded border border-gray-200 bg-white p-5">
+        <h3 class="font-medium">Top selling items</h3>
+        {% if m.top_items %}
+          <ol class="mt-4 divide-y divide-gray-100">
+            {% for item in m.top_items %}
+              <li class="flex items-center justify-between py-2 text-sm">
+                <span><span class="mr-2 text-gray-400">{{ forloop.counter }}.</span>{{ item.menuitem__name }}</span>
+                <span class="font-medium">{{ item.qty }} sold</span>
+              </li>
+            {% endfor %}
+          </ol>
+        {% else %}
+          <p class="mt-4 text-sm text-gray-500">No sales in the last 7 days.</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservations, menu, API keys -->
+  <section aria-labelledby="m-other">
+    <h2 id="m-other" class="text-sm font-medium uppercase tracking-wide text-gray-500">Reservations, menu and access</h2>
+    <div class="mt-3 grid gap-4 lg:grid-cols-3">
+
+      <div class="rounded border border-gray-200 bg-white p-5">
+        <h3 class="font-medium">Reservations</h3>
+        <dl class="mt-3 space-y-2 text-sm">
+          <div class="flex justify-between"><dt class="text-gray-500">Today</dt><dd class="font-medium">{{ m.reservations.today }}</dd></div>
+          <div class="flex justify-between"><dt class="text-gray-500">Confirmed today</dt><dd class="font-medium">{{ m.reservations.today_confirmed }}</dd></div>
+          <div class="flex justify-between"><dt class="text-gray-500">Pending (upcoming)</dt><dd class="font-medium">{{ m.reservations.pending }}</dd></div>
+        </dl>
+      </div>
+
+      <div class="rounded border border-gray-200 bg-white p-5">
+        <h3 class="font-medium">Menu</h3>
+        <dl class="mt-3 space-y-2 text-sm">
+          <div class="flex justify-between"><dt class="text-gray-500">Items</dt><dd class="font-medium">{{ m.menu.total }}</dd></div>
+          <div class="flex justify-between"><dt class="text-gray-500">Marked popular</dt><dd class="font-medium">{{ m.menu.popular }}</dd></div>
+          <div class="flex justify-between"><dt class="text-gray-500">Missing image</dt><dd class="font-medium">{{ m.menu.no_image }}</dd></div>
+        </dl>
+      </div>
+
+      <div class="rounded border border-gray-200 bg-white p-5">
+        <h3 class="font-medium">API keys</h3>
+        <dl class="mt-3 space-y-2 text-sm">
+          <div class="flex justify-between"><dt class="text-gray-500">Active</dt><dd class="font-medium">{{ m.api_keys.active }}</dd></div>
+          <div class="flex justify-between"><dt class="text-gray-500">Expiring within 7 days</dt><dd class="font-medium">{{ m.api_keys.expiring_soon }}</dd></div>
+          <div class="flex justify-between"><dt class="text-gray-500">Expired</dt><dd class="font-medium">{{ m.api_keys.expired }}</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+</div>
+{% endwith %}

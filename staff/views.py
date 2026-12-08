@@ -6,7 +6,7 @@ from .forms import MenuItemForm, OrderStatusForm
 from core.models import MenuItem, Order, OrderItem, Table
 from django.urls import reverse
 from django.utils.http import urlencode
-from .utils import _filters
+from .utils import _filters, get_dashboard_metrics
 from django.conf import settings
 
 
@@ -15,7 +15,10 @@ from django.conf import settings
 @login_required
 @user_passes_test(is_staff)
 def dashboard_view(request):
-    return render(request, "staff/dashboard.html")
+    metrics_dict = get_dashboard_metrics()
+    return render(request, "staff/dashboard.html", {
+        'metrics': metrics_dict
+    })
 
 
 def menu_items(request):
